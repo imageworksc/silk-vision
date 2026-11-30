@@ -272,24 +272,24 @@
 }
 
 /* Rows: a name and one line under it */
-/* .sv-row is a row with no page to go to yet: laid out like a link, but
-   with no hover, so it does not look clickable */
+/* .sv-row is a row with no page to go to yet: laid out and lit on hover
+   like a link, but with no link and the plain pointer */
 .sv-list :is(a, .sv-row) {
   display: block;
   padding: 10px 12px;
   border-radius: var(--r-sm);
   transition: background-color var(--t-fast) var(--ease);
 }
-.sv-list a:hover,
+.sv-list :is(a, .sv-row):hover,
 .sv-list a:focus-visible { background: var(--blue-tint); }
 /* the words step 4px to the right as the row is pointed at; the note follows
    a beat later, so the pair moves as one soft motion rather than a jump */
 .sv-item,
 .sv-note { transition: transform .28s var(--ease), color var(--t-fast) var(--ease); }
 .sv-note { transition-delay: .03s; }
-.sv-list a:hover :is(.sv-item, .sv-note),
+.sv-list :is(a, .sv-row):hover :is(.sv-item, .sv-note),
 .sv-list a:focus-visible :is(.sv-item, .sv-note) { transform: translateX(4px); }
-.sv-list a:hover .sv-item,
+.sv-list :is(a, .sv-row):hover .sv-item,
 .sv-list a:focus-visible .sv-item { color: var(--blue-500); }
 .sv-item {
   display: block;
@@ -336,9 +336,9 @@
   color: var(--blue-500);
 }
 .sv-see-all .sv-arrow { display: inline-block; transition: transform .35s var(--spring); }
-.sv-list a.sv-see-all:hover,
+.sv-list :is(a, .sv-row).sv-see-all:hover,
 .sv-list a.sv-see-all:focus-visible { background: var(--blue-tint); color: var(--blue-500); }
-.sv-list a.sv-see-all:hover .sv-arrow,
+.sv-list :is(a, .sv-row).sv-see-all:hover .sv-arrow,
 .sv-list a.sv-see-all:focus-visible .sv-arrow { transform: translateX(4px); }
 /* a resource link set off from the procedures above it by a grey divider */
 .sv-list--resource { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
