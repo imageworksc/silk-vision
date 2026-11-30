@@ -12,30 +12,26 @@
 /* ==========================================================================
    Silk Vision — navigation, polished
 
-   The 11-11 menu with every word kept as written, set in the style of
+   The client's menu with every word kept as written (the 11-11 file, then
+   the later 08-19 file for Eye Care and Cosmetics), set in the style of
    recommended.html: a brand-blue strip for Pay Bill Online, Special Offers
    and the phone; a quiet white bar with the logo on the left, the tabs
    centred on the page and Book Your Free Consultation as the one button.
-   Vision Correction splits into Keep Your Lens and Lens Replacement; the
-   lenses we use hang under RLE as a compact indented list, and LASIK FAQ
-   and See all lens options are blue "see all" links. Eye Care adds
-   Entropion and Ectropion; Cosmetics is a third panel (Eyelid Surgery,
-   More Treatments). About, Patients and Contact are plain tabs. Inside the panels the colours and dividers are
-   those of the 11-11 menu (--line, --blue-tint, --plum-tint).
+   Three mega panels: Vision Correction, Eye Care and Cosmetics, each with
+   two columns and a footer prompt; About, Patients and Contact are plain
+   tabs. Inside the panels the colours and dividers are those of the 11-11
+   menu (--line, --blue-tint, --plum-tint). Items with no page of their own
+   yet are .sv-row text instead of links.
 
    Poppins for titles and controls, Inter for what is read, blue for the
    brand, purple for the group headings and the actions. Scoped to
    #sv-header-wrap / .sv-*.
    ========================================================================== */
 #sv-header-wrap {
-  --ink-700: #013559;
   --blue-500: #005894;
   --blue-400: #1e7fbe;
   --plum-500: #800080;
-  --paper: #f5f8fb;
   --tile: #eef2f6;
-  --grey-500: #5f7276;
-  --grey-700: #45575b;
   --grey-900: #2a3538;
   --hairline: rgb(1 53 89 / .1);
   /* panel colours and dividers as in the 11-11 menu */
@@ -254,8 +250,6 @@
 .sv-panel--mega { width: 640px; padding: 0; }
 .sv-panel-cols { display: grid; grid-template-columns: 1fr 1fr; padding: 24px 20px 8px; }
 .sv-col + .sv-col { border-left: 1px solid var(--line); padding-left: 20px; margin-left: 20px; }
-/* a second group in the same column starts a little clear of the first */
-.sv-list + .sv-group-label { margin-top: 16px; }
 
 /* group heading: purple on a soft purple tint, as in the 11-11 menu */
 .sv-group-label {
@@ -271,15 +265,16 @@
   color: var(--plum-500);
 }
 
-/* Rows: a name and one line under it */
-/* .sv-row is a row with no page to go to yet: laid out and lit on hover
-   like a link, but with no link and the plain pointer */
+/* Rows: a name and one line under it. A row is a link (a) or, while its
+   page does not exist yet, a .sv-row: laid out and lit on hover the same
+   way, but with no link and the plain pointer. */
 .sv-list :is(a, .sv-row) {
   display: block;
   padding: 10px 12px;
   border-radius: var(--r-sm);
   transition: background-color var(--t-fast) var(--ease);
 }
+.sv-row { cursor: default; }
 .sv-list :is(a, .sv-row):hover,
 .sv-list a:focus-visible { background: var(--blue-tint); }
 /* the words step 4px to the right as the row is pointed at; the note follows
@@ -307,8 +302,22 @@
   color: var(--row-note);
 }
 
-/* Lenses We Use: a compact list under RLE, set in from the column with a
-   light blue rule down its left edge, as in the 11-11 menu */
+/* Lenses We Use: a small blue heading inside a column, with a divider after
+   it, over a compact list set in from the column with a light blue rule
+   down its left edge, as in the 11-11 menu */
+.sv-sub-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 12px 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--blue-500);
+}
+.sv-sub-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .sv-list--sub {
   margin-left: 12px;
   padding-left: 12px;
@@ -316,12 +325,11 @@
 }
 .sv-list--sub :is(a, .sv-row) { padding: 7px 12px; }
 .sv-list--sub .sv-item { font-size: 14.5px; }
-.sv-row { cursor: default; }
 .sv-list--sub .sv-note { margin-top: 1px; }
 
-/* See all: a blue text link closing a list; its arrow steps out on hover */
-/* row direction is set here so the touch-screen rule that stacks every row
-   into a column does not drop the arrow onto a line of its own */
+/* See all: blue text closing a list, whose arrow steps out on hover. Row
+   direction is set here so the touch-screen rule that stacks every row into
+   a column does not drop the arrow onto a line of its own. */
 .sv-list :is(a, .sv-row).sv-see-all {
   display: inline-flex;
   flex-direction: row;
@@ -336,27 +344,10 @@
   color: var(--blue-500);
 }
 .sv-see-all .sv-arrow { display: inline-block; transition: transform .35s var(--spring); }
-.sv-list :is(a, .sv-row).sv-see-all:hover,
-.sv-list a.sv-see-all:focus-visible { background: var(--blue-tint); color: var(--blue-500); }
 .sv-list :is(a, .sv-row).sv-see-all:hover .sv-arrow,
 .sv-list a.sv-see-all:focus-visible .sv-arrow { transform: translateX(4px); }
-/* a resource link set off from the procedures above it by a grey divider */
+/* resource links, set off from the procedures above them by a grey divider */
 .sv-list--resource { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-
-/* Lenses We Use: a small blue heading inside a column, with a divider after it */
-.sv-sub-label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 12px 8px;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: var(--blue-500);
-}
-.sv-sub-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
 /* The footer prompt: a question and one outlined action. The whole strip is
    the target (the link's ::after covers it), so pointing anywhere on it fills
