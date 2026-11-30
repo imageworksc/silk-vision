@@ -29,6 +29,18 @@ live theme. index, simple, full-width and banner start with the same shared rule
 full-width and banner add one section of their own at the end; modern, island, recommended and
 polished have their own token set.
 
+## In the Drupal theme
+
+polished.html was checked inside the live Entropion page, with every stylesheet
+the site loads and the theme's own header hidden. Three things in the theme
+needed an answer in the menu's CSS, all scoped to it:
+
+| Theme rule | Effect on the menu | Answer |
+| --- | --- | --- |
+| `#page-wrapper { overflow-x: hidden }` | The sticky header never stuck; it scrolled away with the page | `#page-wrapper:has(#sv-header-wrap) { overflow-x: clip }`, as on the Entropion page |
+| `body { overflow-x: hidden !important; height: 100% }` | Opening the phone menu threw the page back to the top | `html.sv-lock body { overflow: visible !important }` while the menu is open |
+| `html { font-size: 62.5% }`, `body { line-height: 1.5 }` | Labels inherited the theme's line height and moved by half a pixel | `font-size` and `line-height` set on `#sv-header-wrap` |
+
 ## Breakpoints
 
 | Width | Behaviour |

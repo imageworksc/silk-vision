@@ -60,9 +60,20 @@
   position: sticky;
   top: calc(-1 * var(--strip));
   z-index: 900;
+  /* set here rather than inherited: the Drupal theme puts the page at 10px
+     with a 1.5 line height, which shifted every line by half a pixel */
+  font-size: 16px;
+  line-height: normal;
   font-family: var(--font-copy);
   color: var(--grey-900);
 }
+/* Drupal: the theme gives #page-wrapper overflow-x: hidden, which turns it
+   into a scroll container of its own, and a sticky header inside one never
+   sticks; it scrolled away with the page. clip cuts the sideways overflow
+   just the same without that side effect, as on the Entropion page. Only a
+   page that holds this header is touched. */
+#page-wrapper:has(#sv-header-wrap) { overflow-x: clip; }
+#sv-header-wrap,
 #sv-header-wrap *,
 #sv-header-wrap *::before,
 #sv-header-wrap *::after { box-sizing: border-box; }
@@ -253,7 +264,7 @@
 
 /* group heading: purple on a soft purple tint, as in the 11-11 menu */
 .sv-group-label {
-  margin-bottom: 10px;
+  margin: 0 0 10px;   /* all four sides: the theme's p rule sets a margin too */
   padding: 9px 12px;
   border-radius: var(--r-sm);
   background: var(--plum-tint);
@@ -542,6 +553,12 @@
 
 /* set on <html> while the phone menu is open, so the page behind stays put */
 html.sv-lock { overflow: hidden; }
+/* Drupal: the theme sets body { overflow-x: hidden !important; height: 100% }.
+   Once <html> is no longer overflow: visible, body's overflow stops passing
+   to the window and body becomes a scroll box one screen tall, so opening
+   the menu threw the page back to the top. Kept visible while locked, body
+   stays out of the way and the page keeps its place. */
+html.sv-lock body { overflow: visible !important; }
 </style>
 <style>
   html { min-height: 100%; }
