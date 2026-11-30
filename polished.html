@@ -272,7 +272,9 @@
 }
 
 /* Rows: a name and one line under it */
-.sv-list a {
+/* .sv-row is a row with no page to go to yet: laid out like a link, but
+   with no hover, so it does not look clickable */
+.sv-list :is(a, .sv-row) {
   display: block;
   padding: 10px 12px;
   border-radius: var(--r-sm);
@@ -312,14 +314,15 @@
   padding-left: 12px;
   border-left: 2px solid var(--blue-tint);
 }
-.sv-list--sub a { padding: 7px 12px; }
+.sv-list--sub :is(a, .sv-row) { padding: 7px 12px; }
 .sv-list--sub .sv-item { font-size: 14.5px; }
+.sv-row { cursor: default; }
 .sv-list--sub .sv-note { margin-top: 1px; }
 
 /* See all: a blue text link closing a list; its arrow steps out on hover */
 /* row direction is set here so the touch-screen rule that stacks every row
    into a column does not drop the arrow onto a line of its own */
-.sv-list a.sv-see-all {
+.sv-list :is(a, .sv-row).sv-see-all {
   display: inline-flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -415,7 +418,7 @@
 
 /* on a touch screen every row is at least a fingertip tall */
 @media (pointer: coarse) {
-  .sv-list a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
+  .sv-list :is(a, .sv-row) { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
 }
 
 /* small laptops: with six tabs the bar needs 1148px at full size, so below
@@ -488,7 +491,7 @@
   .sv-panel-cols { padding: 0; column-gap: 12px; }
   .sv-panel-foot { justify-content: flex-start; margin: 10px 0 4px; border-radius: var(--r-lg); }
   .sv-col + .sv-col { border-left: none; padding-left: 0; margin-left: 0; }
-  .sv-list a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
+  .sv-list :is(a, .sv-row) { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
 
   .sv-mobile-only { display: flex; }
   .sv-mobile-link { display: none; }
@@ -616,13 +619,13 @@ html.sv-lock { overflow: hidden; }
 							<li><a href="https://www.silkvision.net/adjust-your-lens-your-lifestyle-after-cataract-surgery">
 								<span class="sv-item">LAL</span>
 								<span class="sv-note">Light Adjustable Lens</span></a></li>
-							<li><a href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">
-								<span class="sv-item">PanOptix</span></a></li>
-							<li><a href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">
-								<span class="sv-item">Vivity</span></a></li>
-							<li><a href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">
-								<span class="sv-item">PureSee</span></a></li>
-							<li><a class="sv-see-all" href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">See all lens options <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+							<li><span class="sv-row">
+								<span class="sv-item">PanOptix</span></span></li>
+							<li><span class="sv-row">
+								<span class="sv-item">Vivity</span></span></li>
+							<li><span class="sv-row">
+								<span class="sv-item">PureSee</span></span></li>
+							<li><span class="sv-row sv-see-all">See all lens options <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
 							</ul>
 						</div>
 					</div>
@@ -670,9 +673,9 @@ html.sv-lock { overflow: hidden; }
 							<li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
 								<span class="sv-item">Entropion</span>
 								<span class="sv-note">Eyelid turns inward</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+							<li><span class="sv-row">
 								<span class="sv-item">Ectropion</span>
-								<span class="sv-note">Eyelid turns outward</span></a></li>
+								<span class="sv-note">Eyelid turns outward</span></span></li>
 							</ul>
 						</div>
 					</div>
@@ -693,15 +696,15 @@ html.sv-lock { overflow: hidden; }
 						<div class="sv-col">
 							<p class="sv-group-label">Eyelid Surgery</p>
 							<ul class="sv-list">
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+							<li><span class="sv-row">
 								<span class="sv-item">Upper Eyelid Lift</span>
-								<span class="sv-note">Blepharoplasty</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-note">Blepharoplasty</span></span></li>
+							<li><span class="sv-row">
 								<span class="sv-item">Lower Eyelid Lift</span>
-								<span class="sv-note">Blepharoplasty</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-note">Blepharoplasty</span></span></li>
+							<li><span class="sv-row">
 								<span class="sv-item">Droopy Eyelid Repair</span>
-								<span class="sv-note">Ptosis</span></a></li>
+								<span class="sv-note">Ptosis</span></span></li>
 							<li><a href="https://www.silkvision.net/eyebrow-forehead-lift">
 								<span class="sv-item">Brow Lift</span></a></li>
 							<li><a href="https://www.silkvision.net/ziplyft-eyelid-lift">
@@ -714,17 +717,17 @@ html.sv-lock { overflow: hidden; }
 							<li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
 								<span class="sv-item">Entropion</span>
 								<span class="sv-note">Eyelid turns inward</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+							<li><span class="sv-row">
 								<span class="sv-item">Ectropion</span>
-								<span class="sv-note">Eyelid turns outward</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
-								<span class="sv-item">Eyelid Lesions &amp; Growths</span></a></li>
-							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
-								<span class="sv-item">Botox &amp; Fillers</span></a></li>
+								<span class="sv-note">Eyelid turns outward</span></span></li>
+							<li><span class="sv-row">
+								<span class="sv-item">Eyelid Lesions &amp; Growths</span></span></li>
+							<li><span class="sv-row">
+								<span class="sv-item">Botox &amp; Fillers</span></span></li>
 							</ul>
 							<ul class="sv-list sv-list--resource">
-							<li><a class="sv-see-all" href="https://www.silkvision.net/oculoplastic-surgery">Cosmetics Overview <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
-							<li><a class="sv-see-all" href="https://www.silkvision.net/doctors">Meet Our Cosmetic Specialist <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+							<li><span class="sv-row sv-see-all">Cosmetics Overview <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+							<li><span class="sv-row sv-see-all">Meet Our Cosmetic Specialist <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
 							</ul>
 						</div>
 					</div>
