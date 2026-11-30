@@ -18,8 +18,9 @@
    centred on the page and Book Your Free Consultation as the one button.
    Vision Correction splits into Keep Your Lens and Lens Replacement; the
    lenses we use hang under RLE as a compact indented list, and LASIK FAQ
-   and See all lens options are blue "see all" links. About, Patients and
-   Contact are plain tabs. Inside the panels the colours and dividers are
+   and See all lens options are blue "see all" links. Eye Care adds
+   Entropion and Ectropion; Cosmetics is a third panel (Eyelid Surgery,
+   More Treatments). About, Patients and Contact are plain tabs. Inside the panels the colours and dividers are
    those of the 11-11 menu (--line, --blue-tint, --plum-tint).
 
    Poppins for titles and controls, Inter for what is read, blue for the
@@ -417,10 +418,14 @@
   .sv-list a { display: flex; flex-direction: column; justify-content: center; min-height: var(--tap); }
 }
 
-@media screen and (max-width: 1120px) {
-  .sv-logo img { width: 140px; }
-  .sv-nav-btn { padding: 0 9px; }
-  .sv-btn { padding: 0 16px; }
+/* small laptops: with six tabs the bar needs 1148px at full size, so below
+   1200 it tightens; tightened, it fits down to 1024 */
+@media screen and (max-width: 1199px) {
+  #sv-header-wrap { --side: 16px; }
+  .sv-bar { gap: 12px; }
+  .sv-logo img { width: 128px; }
+  .sv-nav-btn { padding: 0 7px; font-size: 15px; }
+  .sv-btn { padding: 0 14px; font-size: 14px; }
 }
 
 @media screen and (max-width: 1023px) {
@@ -596,7 +601,7 @@ html.sv-lock { overflow: hidden; }
 								<span class="sv-note">An implanted lens, cornea untouched</span></a></li>
 							</ul>
 							<ul class="sv-list sv-list--resource">
-							<li><a class="sv-see-all" href="https://www.silkvision.net/lasik-resources">LASIK FAQ <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+							<li><a class="sv-see-all" href="https://www.silkvision.net/lasik-faqs">LASIK FAQ <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
 							</ul>
 						</div>
 						<div class="sv-col">
@@ -662,12 +667,70 @@ html.sv-lock { overflow: hidden; }
 							<li><a href="https://www.silkvision.net/pterygium">
 								<span class="sv-item">Pterygium</span>
 								<span class="sv-note">Growth on the surface of the eye</span></a></li>
+							<li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+								<span class="sv-item">Entropion</span>
+								<span class="sv-note">Eyelid turns inward</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Ectropion</span>
+								<span class="sv-note">Eyelid turns outward</span></a></li>
 							</ul>
 						</div>
 					</div>
 					<div class="sv-panel-foot">
 						<span>Ready to be seen?</span>
 						<a class="sv-foot-link" href="https://w31qe7s2lq5.typeform.com/SilkVisionForm">Request an Appointment &rarr;</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- Cosmetics -->
+			<div class="sv-trigger" data-sv-trigger>
+				<button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-cosmetics">
+					Cosmetics <span class="sv-caret" aria-hidden="true"></span>
+				</button>
+				<div class="sv-panel sv-panel--mega" id="sv-panel-cosmetics">
+					<div class="sv-panel-cols">
+						<div class="sv-col">
+							<p class="sv-group-label">Eyelid Surgery</p>
+							<ul class="sv-list">
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Upper Eyelid Lift</span>
+								<span class="sv-note">Blepharoplasty</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Lower Eyelid Lift</span>
+								<span class="sv-note">Blepharoplasty</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Droopy Eyelid Repair</span>
+								<span class="sv-note">Ptosis</span></a></li>
+							<li><a href="https://www.silkvision.net/eyebrow-forehead-lift">
+								<span class="sv-item">Brow Lift</span></a></li>
+							<li><a href="https://www.silkvision.net/ziplyft-eyelid-lift">
+								<span class="sv-item">Ziplyft&trade; Eyelid Lift</span></a></li>
+							</ul>
+						</div>
+						<div class="sv-col">
+							<p class="sv-group-label">More Treatments</p>
+							<ul class="sv-list">
+							<li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+								<span class="sv-item">Entropion</span>
+								<span class="sv-note">Eyelid turns inward</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Ectropion</span>
+								<span class="sv-note">Eyelid turns outward</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Eyelid Lesions &amp; Growths</span></a></li>
+							<li><a href="https://www.silkvision.net/oculoplastic-surgery">
+								<span class="sv-item">Botox &amp; Fillers</span></a></li>
+							</ul>
+							<ul class="sv-list sv-list--resource">
+							<li><a class="sv-see-all" href="https://www.silkvision.net/oculoplastic-surgery">Cosmetics Overview <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+							<li><a class="sv-see-all" href="https://www.silkvision.net/doctors">Meet Our Cosmetic Specialist <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+							</ul>
+						</div>
+					</div>
+					<div class="sv-panel-foot">
+						<span>Curious what's possible?</span>
+						<a class="sv-foot-link" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book a Consultation &rarr;</a>
 					</div>
 				</div>
 			</div>
