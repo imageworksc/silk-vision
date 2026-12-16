@@ -2,7 +2,7 @@
    Floating menu — version 2 of the services
    Shows the menu once the services list has scrolled away, marks the
    treatment being read, and opens and closes the list. A jump to a treatment
-   also runs a marker behind its title, so the reader sees which one it is.
+   also lights its background for a moment, so the reader sees which one it is.
    ========================================================================== */
 
 'use strict';
@@ -82,45 +82,51 @@ const setupFloatMenu = () => {
 };
 
 /* --------------------------------------------------------------------------
-   The marker on the title jumped to
+   The light behind the treatment jumped to
    -------------------------------------------------------------------------- */
 
-const setupFoundMark = () => {
+const setupFound = () => {
   const SETTLE_MS = 150;  // no scroll for this long: the page has arrived
-  const HOLD_MS = 1300;   // the marker's sweep in, and about a second to be seen
+  const HOLD_MS = 1300;   // the fade in, and about a second to be seen
   let pending = null;
-  let timer = 0;
+  let lit = null;
+  let settling = 0;
+  let holding = 0;
 
-  // The marker follows the words, line by line, so it needs an inline box.
-  const textOf = (title) => {
-    let text = title.querySelector('.found');
-    if (!text) {
-      text = document.createElement('span');
-      text.className = 'found';
-      text.append(...title.childNodes);
-      title.append(text);
-    }
-    return text;
+  const putOut = () => {
+    clearTimeout(holding);
+    lit?.removeAttribute('data-lit');
+    lit = null;
   };
 
   const arrive = () => {
-    const text = pending;
+    putOut();
+    lit = pending;
     pending = null;
-    text.dataset.on = '';
-    setTimeout(() => delete text.dataset.on, HOLD_MS);
+    // Each place pads its content differently by size and position, so the
+    // light is measured from the content and not from the box.
+    const box = getComputedStyle(lit);
+    ['top', 'right', 'bottom', 'left'].forEach((side) => {
+      lit.style.setProperty(`--pad-${side}`, box.getPropertyValue(`padding-${side}`));
+    });
+    lit.dataset.lit = '';
+    holding = setTimeout(putOut, HOLD_MS);
   };
   const wait = () => {
     if (!pending) return;
-    clearTimeout(timer);
-    timer = setTimeout(arrive, SETTLE_MS);
+    clearTimeout(settling);
+    settling = setTimeout(arrive, SETTLE_MS);
   };
 
   // The links of the services list and of the menu: they share their places.
+  // A group's link goes to a whole section; there it is the opening copy.
   document.querySelectorAll('#services .topics a[href^="#"], .float-menu a').forEach((link) => {
-    const title = document.getElementById(link.hash.slice(1))?.querySelector('h2, h3');
-    if (!title) return;
+    const place = document.getElementById(link.hash.slice(1));
+    const target = place?.matches('section') ? place.querySelector('h2')?.parentElement : place;
+    if (!target) return;
+    target.classList.add('found');
     link.addEventListener('click', () => {
-      pending = textOf(title);
+      pending = target;
       wait();
     });
   });
@@ -128,4 +134,4 @@ const setupFoundMark = () => {
 };
 
 setupFloatMenu();
-setupFoundMark();
+setupFound();

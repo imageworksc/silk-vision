@@ -116,17 +116,33 @@
 }
 
 /* --------------------------------------------------------------------------
-   The marker — runs behind the title jumped to, holds about a second and
-   leaves by the other end. The same mark as strong.hl, drawn and taken away.
+   The light — the background of the treatment jumped to, for about a second.
+   It reaches --air past the content; js/float-menu.js gives the paddings.
    -------------------------------------------------------------------------- */
 
 .found {
-  background: linear-gradient(var(--hl-mark), var(--hl-mark)) 100% 88% / 0 .5em no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  transition: background-size .45s var(--ease-soft);
+  --air: 1.6rem;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-block-start: var(--air);  /* so the header does not cover its top edge */
 }
-.found[data-on] { background-position: 0 88%; background-size: 100% .5em; }
+@media (min-width: 60rem) { .found { --air: 2.4rem; } }
+.found::before {
+  content: '';
+  position: absolute;
+  inset:
+    calc(var(--pad-top, 0px) - var(--air))
+    calc(var(--pad-right, 0px) - var(--air))
+    calc(var(--pad-bottom, 0px) - var(--air))
+    calc(var(--pad-left, 0px) - var(--air));
+  z-index: -1;
+  border-radius: var(--r-lg);
+  background: var(--plum-100);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s var(--ease-soft);
+}
+.found[data-lit]::before { opacity: 1; transition-duration: .3s; }
 
 /* --------------------------------------------------------------------------
    In the margin — the strip of icons; the list opens beside it

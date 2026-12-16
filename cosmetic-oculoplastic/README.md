@@ -42,8 +42,8 @@ services list has scrolled away it comes back at the side, marks the treatment
 being read, and leaves after the concerns list. From 1920px the whole list is
 open in the margin; from 1344px it is a strip of the three icons that opens it;
 below that, a button with the current treatment's name. A click on a treatment,
-there or in the services list, runs a marker behind its title for about a
-second once the page arrives. It uses the files above
+there or in the services list, lights its background for about a second
+once the page arrives. It uses the files above
 plus `css/float-menu.css` and `js/float-menu.js`, which version 1 does not load.
 A change to the page has to be made in both until one is chosen; then delete
 the other.
