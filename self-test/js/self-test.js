@@ -14,6 +14,7 @@ const setupSelfTest = () => {
 
   const steps = [...form.querySelectorAll('.test__step')];
   const last = steps.length - 1;
+  const stage = form.querySelector('.test__steps');
   const progress = form.querySelector('.test__progress');
   const count = form.querySelector('.test__count');
   const fill = form.querySelector('.test__fill');
@@ -24,6 +25,9 @@ const setupSelfTest = () => {
   const status = form.querySelector('.test__status');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ADVANCE_MS = 320;  // long enough to see the answer take its colour
+  const LEAVE_MS = 220;    // the fade out in css/components.css, .test[data-leaving]
+  const RESIZE_MS = 500;
+  let resize = null;
 
   let current = 0;
   let timer = 0;
@@ -45,14 +49,35 @@ const setupSelfTest = () => {
   // Moving puts the focus on the new question, so a screen reader reads it
   // and the next Tab lands on its first answer. The card comes back to the
   // top of the screen only if its top has scrolled away.
-  const go = (i) => {
+  const arrive = (i) => {
+    const from = stage.offsetHeight;
+    resize?.cancel();  // or the new height is measured mid-way through the last one
+    delete form.dataset.leaving;
     form.dataset.moving = '';
     show(i);
+    const to = stage.offsetHeight;
+    // A longer question opens the card gradually instead of in one jump.
+    if (!calm.matches && from !== to) {
+      const at = (height) => ({ blockSize: `${height}px`, minBlockSize: 0, overflow: 'clip' });
+      resize = stage.animate(
+        [at(from), at(to)],
+        { duration: RESIZE_MS, easing: 'cubic-bezier(.37, 0, .63, 1)' },
+      );
+    }
     steps[current].querySelector('.test__title').focus({ preventScroll: true });
     const landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
     if (form.getBoundingClientRect().top < landing) {
       form.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
     }
+  };
+
+  // The question fades out before the next one fades in. A second click
+  // during the fade restarts it, so it can never skip a question.
+  const go = (i) => {
+    clearTimeout(timer);
+    if (calm.matches) { arrive(i); return; }
+    form.dataset.leaving = '';
+    timer = setTimeout(() => arrive(i), LEAVE_MS);
   };
 
   next.addEventListener('click', () => go(current + 1));
