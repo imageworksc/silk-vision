@@ -15,7 +15,7 @@ const setupFloatMenu = () => {
   const toggle = menu.querySelector('.float-menu__toggle');
   const label = menu.querySelector('.float-menu__label');
   const restLabel = label.textContent;
-  const icons = [...menu.querySelectorAll('.float-menu__icons .ico')];
+  const names = [...menu.querySelectorAll('.float-menu__groups > span')];
   const groups = [...menu.querySelectorAll('.float-menu__group')];
   const links = new Map([...menu.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
 
@@ -37,7 +37,7 @@ const setupFloatMenu = () => {
     next?.setAttribute('aria-current', 'true');
     label.textContent = next ? next.textContent.trim() : restLabel;
     const group = groups.findIndex((item) => item.contains(next));
-    icons.forEach((icon, i) => icon.toggleAttribute('data-current', i === group));
+    names.forEach((name, i) => name.toggleAttribute('data-current', i === group));
     current = next;
   };
 
