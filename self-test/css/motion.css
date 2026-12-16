@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Motion — keyframes, the hero's load sequence, and the reduced-motion contract
+   ==========================================================================
+   Loaded last so it can switch everything above off in one place.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+
+/* The hero headline comes into focus. This is the page's one idea: it is
+   what the procedure does. Blur only, no travel — moving a headline while
+   somebody is trying to read it defeats the point. The keyframes run FROM
+   the blurred state, so the finished frame is the element's normal one and
+   the text can never be left soft. */
+@keyframes resolve {
+  from { opacity: 0; filter: blur(2rem); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   The hero's load sequence
+   -------------------------------------------------------------------------- */
+
+/* The index rides in the attribute rather than an inline custom property, so
+   the markup carries no style of its own. */
+.hero [data-seq] { animation: rise .75s var(--ease) backwards; }
+.hero [data-seq="0"] { animation-delay: .15s; }
+.hero [data-seq="1"] { animation-delay: .3s; }
+.hero [data-seq="2"] { animation-delay: .42s; }
+.hero [data-seq="3"] { animation-delay: .54s; }
+.hero [data-seq="4"] { animation-delay: .66s; }
+
+/* The headline is the exception: it resolves rather than rises. */
+.hero h1[data-seq] {
+  animation-name: resolve;
+  animation-duration: 1s;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   Everything above goes. Colour and tint changes stay, because they carry
+   state — only travel and looping ambience are removed, and nothing is
+   allowed to end on a frame that hides content.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .btn:hover { transform: none; }
+
+  /* This hover moves something other than the element under the cursor, so
+     it has to be named or it escapes the contract. The menu keeps its own
+     reduced-motion rule in menu.css. */
+  .btn:hover .ico--arrow { transform: none; }
+}

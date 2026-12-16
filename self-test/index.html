@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Vision correction self-test, on the shared Silk Vision system. One test
+     in place of two: /lasik-self-evaluation-test and
+     /evo-icl-self-evaluation-test should 301 here at go-live. -->
+
+<title>Vision Correction Self-Test: Which Procedure Is Right for You? | Silk Vision</title>
+<meta name="description" content="LASIK, PRK, EVO ICL or lens replacement? Take Silk Vision’s short self-test to help our surgical team identify which vision correction options may be best for you.">
+<meta name="theme-color" content="#001325">
+
+<!-- Staging only. Remove when this becomes the live page. -->
+<meta name="robots" content="noindex, nofollow">
+<!-- [PENDING: final URL — suggested /vision-correction-self-test] -->
+<link rel="canonical" href="https://www.silkvision.net/vision-correction-self-test">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Silk Vision &amp; Surgical Center">
+<meta property="og:title" content="Which Vision Correction Procedure Is Right for You?">
+<meta property="og:description" content="Take our short self-test.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalBusiness",
+      "@id": "https://www.silkvision.net/#organization",
+      "name": "Silk Vision & Surgical Center",
+      "url": "https://www.silkvision.net/",
+      "telephone": "+1-703-876-9700",
+      "address": [
+        { "@type": "PostalAddress", "streetAddress": "3301 Woodburn Rd, Suite 308", "addressLocality": "Annandale", "addressRegion": "VA", "postalCode": "22003", "addressCountry": "US" },
+        { "@type": "PostalAddress", "streetAddress": "8405 Dorsey Circle, Suite 101", "addressLocality": "Manassas", "addressRegion": "VA", "postalCode": "20110", "addressCountry": "US" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Vision Correction Self-Test: Which Procedure Is Right for You?",
+      "url": "https://www.silkvision.net/vision-correction-self-test",
+      "about": [
+        { "@type": "MedicalProcedure", "name": "LASIK" },
+        { "@type": "MedicalProcedure", "name": "PRK" },
+        { "@type": "MedicalProcedure", "name": "EVO ICL" },
+        { "@type": "MedicalProcedure", "name": "Refractive lens exchange" }
+      ],
+      "isPartOf": { "@id": "https://www.silkvision.net/#organization" }
+    }
+  ]
+}
+</script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+<link rel="preload" as="image" fetchpriority="high" href="images/hero-1400.jpg">
+<!-- Order matters: motion.css last so it can switch everything off.
+     Bump ?v= on every deploy that touches CSS or JS. -->
+<link rel="stylesheet" href="css/fonts.css?v=1">
+<link rel="stylesheet" href="css/tokens.css?v=1">
+<link rel="stylesheet" href="css/base.css?v=1">
+<link rel="stylesheet" href="css/menu.css?v=1">
+<link rel="stylesheet" href="css/components.css?v=1">
+<link rel="stylesheet" href="css/sections.css?v=1">
+<link rel="stylesheet" href="css/type.css?v=1">
+<link rel="stylesheet" href="css/motion.css?v=1">
+
+<script src="js/main.js?v=1" defer></script>
+<script src="js/menu.js?v=1" defer></script>
+<script src="js/self-test.js?v=1" defer></script>
+</head>
+<body>
+<!-- Stands in for the Drupal field the page is rendered in. See README. -->
+<div class="field-html-code">
+
+<a class="skip-link" href="#sv-main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Icon sheet: 24×24, 1.8 stroke, round caps, currentColor. Draw new ones on
+     the same grid; never pull from an icon library. -->
+<svg class="icon-sheet" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M12.5 5.5L19 12l-6.5 6.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.8 12.6l4.6 4.6L19.4 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.8 3.4h3.1l1.5 3.9-2 1.4a12.3 12.3 0 006 6l1.4-2 3.9 1.5v3.1a2 2 0 01-2.2 2A17.6 17.6 0 013.3 5.6a2 2 0 012-2.2z"/></symbol>
+</defs>
+</svg>
+
+<!-- ===== HEADER — the Silk Vision navigation, shared with
+     silk vision/site/polished.html; styles in css/menu.css, behaviour in
+     js/menu.js. Staging only: in Drupal the site's own header is used. === -->
+<div id="sv-header-wrap">
+  <div class="sv-strip">
+    <div class="sv-strip-group sv-strip-left">
+      <a href="https://www.mypatientvisit.com/#/login?practiceID=FCPGUL">Pay Bill Online</a>
+      <a href="https://www.silkvision.net/special-offers">Special Offers</a>
+    </div>
+    <a class="sv-phone" href="tel:+17038769700"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="sv-phone-label">Call or Text:</span> (703) 876-9700</a>
+  </div>
+
+  <header class="sv-bar" role="banner" aria-label="Site header">
+    <a class="sv-logo" href="https://www.silkvision.net/">
+      <img src="images/logo.png" alt="Silk Vision &amp; Surgical Center" width="200" height="50">
+    </a>
+
+    <!-- before the nav in the markup, so Tab goes from the button straight into
+         the menu it opens; on screen it sits at the far right -->
+    <button class="sv-burger" id="sv-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sv-nav">
+      <svg class="sv-ico-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="sv-ico-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <nav class="sv-nav" id="sv-nav" aria-label="Main navigation">
+
+      <!-- Vision Correction -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-vision">
+          Vision Correction <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-vision">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Keep Your Lens</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/silk-vision-lasik-eye-surgery-center">
+                <span class="sv-item">LASIK</span>
+                <span class="sv-note">Reshapes the cornea with a laser</span></a></li>
+              <li><a href="https://www.silkvision.net/photorefractive-keratectomy-prk">
+                <span class="sv-item">PRK</span>
+                <span class="sv-note">Photorefractive Keratectomy</span></a></li>
+              <li><a href="https://www.silkvision.net/evo-icl-welcome-future-vision">
+                <span class="sv-item">EVO ICL</span>
+                <span class="sv-note">An implanted lens, cornea untouched</span></a></li>
+              </ul>
+              <ul class="sv-list sv-list--resource">
+              <li><a class="sv-see-all" href="https://www.silkvision.net/lasik-faqs">LASIK FAQ <span class="sv-arrow" aria-hidden="true">&rarr;</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">Lens Replacement</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/refractive-lens-surgery-alternative-lasik">
+                <span class="sv-item">Refractive Lens Exchange</span>
+                <span class="sv-note">RLE &mdash; the procedure that replaces your lens</span></a></li>
+              </ul>
+              <p class="sv-sub-label">Lenses We Use</p>
+              <ul class="sv-list sv-list--sub">
+              <li><a href="https://www.silkvision.net/adjust-your-lens-your-lifestyle-after-cataract-surgery">
+                <span class="sv-item">LAL</span>
+                <span class="sv-note">Light Adjustable Lens</span></a></li>
+              <li><span class="sv-row">
+                <span class="sv-item">PanOptix</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Vivity</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">PureSee</span></span></li>
+              <li><span class="sv-row sv-see-all">See all lens options <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Not sure which fits?</span>
+            <a class="sv-foot-link" href="https://www.silkvision.net/lasik-self-evaluation-test">Take the Self-Test &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eye Care -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-eyecare">
+          Eye Care <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-eyecare">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Cataract Care</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/cataract-surgery-and-cataract-removal">
+                <span class="sv-item">Cataract Surgery</span></a></li>
+              <li><a href="https://www.silkvision.net/adjust-your-lens-your-lifestyle-after-cataract-surgery">
+                <span class="sv-item">Light Adjustable Lens</span>
+                <span class="sv-note">Fine-tuned after surgery</span></a></li>
+              <li><a href="https://www.silkvision.net/visual-rejuvenation">
+                <span class="sv-item">Cataract Touch-Ups</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">Conditions We Treat</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/advanced-cornea-care-northern-virginia">
+                <span class="sv-item">Cornea</span></a></li>
+              <li><a href="https://www.silkvision.net/glaucoma">
+                <span class="sv-item">Glaucoma</span></a></li>
+              <li><a href="https://www.silkvision.net/eye-care/dry-eyes">
+                <span class="sv-item">Dry Eyes</span></a></li>
+              <li><a href="https://www.silkvision.net/keratoconus">
+                <span class="sv-item">Keratoconus</span>
+                <span class="sv-note">Progressive thinning of the cornea</span></a></li>
+              <li><a href="https://www.silkvision.net/pterygium">
+                <span class="sv-item">Pterygium</span>
+                <span class="sv-note">Growth on the surface of the eye</span></a></li>
+              <li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+                <span class="sv-item">Entropion</span>
+                <span class="sv-note">Eyelid turns inward</span></a></li>
+              <li><a href="https://www.silkvision.net/ectropion-treatment-northern-virginia">
+                <span class="sv-item">Ectropion</span>
+                <span class="sv-note">Eyelid turns outward</span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Ready to be seen?</span>
+            <a class="sv-foot-link" href="https://w31qe7s2lq5.typeform.com/SilkVisionForm">Request an Appointment &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cosmetics -->
+      <div class="sv-trigger" data-sv-trigger>
+        <button class="sv-nav-btn" type="button" aria-expanded="false" aria-controls="sv-panel-cosmetics">
+          Cosmetics <span class="sv-caret" aria-hidden="true"></span>
+        </button>
+        <div class="sv-panel sv-panel--mega" id="sv-panel-cosmetics">
+          <div class="sv-panel-cols">
+            <div class="sv-col">
+              <p class="sv-group-label">Eyelid Surgery</p>
+              <ul class="sv-list">
+              <li><span class="sv-row">
+                <span class="sv-item">Upper Eyelid Lift</span>
+                <span class="sv-note">Blepharoplasty</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Lower Eyelid Lift</span>
+                <span class="sv-note">Blepharoplasty</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Droopy Eyelid Repair</span>
+                <span class="sv-note">Ptosis</span></span></li>
+              <li><a href="https://www.silkvision.net/eyebrow-forehead-lift">
+                <span class="sv-item">Brow Lift</span></a></li>
+              </ul>
+            </div>
+            <div class="sv-col">
+              <p class="sv-group-label">More Treatments</p>
+              <ul class="sv-list">
+              <li><a href="https://www.silkvision.net/entropion-treatment-northern-virginia">
+                <span class="sv-item">Entropion</span>
+                <span class="sv-note">Eyelid turns inward</span></a></li>
+              <li><a href="https://www.silkvision.net/ectropion-treatment-northern-virginia">
+                <span class="sv-item">Ectropion</span>
+                <span class="sv-note">Eyelid turns outward</span></a></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Eyelid Lesions &amp; Growths</span></span></li>
+              <li><span class="sv-row">
+                <span class="sv-item">Botox &amp; Fillers</span></span></li>
+              </ul>
+              <ul class="sv-list sv-list--resource">
+              <li><span class="sv-row sv-see-all" aria-current="page">Cosmetics Overview <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              <li><span class="sv-row sv-see-all">Meet Our Cosmetic Specialist <span class="sv-arrow" aria-hidden="true">&rarr;</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sv-panel-foot">
+            <span>Curious what's possible?</span>
+            <a class="sv-foot-link" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book a Consultation &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- About, Patients and Contact are plain tabs with no panel -->
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://www.silkvision.net/trusted-eye-physicians-and-surgeons-northern-virginia">About</a>
+      </div>
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://www.silkvision.net/registration-consent-forms">Patients</a>
+      </div>
+      <div class="sv-nav-item">
+        <a class="sv-nav-btn" href="https://w31qe7s2lq5.typeform.com/SilkVisionForm">Contact</a>
+      </div>
+
+      <!-- on phones and tablets the strip drops its two links, so the menu carries them, and the booking button sits at its foot -->
+      <div class="sv-mobile-only sv-mobile-actions">
+        <a class="sv-mobile-link" href="https://www.mypatientvisit.com/#/login?practiceID=FCPGUL">Pay Bill Online</a>
+        <a class="sv-mobile-link" href="https://www.silkvision.net/special-offers">Special Offers</a>
+        <a class="sv-btn" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book Your Free Consultation</a>
+      </div>
+    </nav>
+
+    <div class="sv-actions">
+      <a class="sv-btn" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book Your Free Consultation</a>
+    </div>
+  </header>
+</div>
+
+<main id="sv-main" class="html-wrapper">
+
+  <!-- ===== HERO — the question on the left, the self-test on the right ==== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+
+      <div class="stack hero__copy">
+        <p class="hero__label" data-seq="1">Vision Correction Self-Test</p>
+        <h1 id="hero-title" data-seq="0">Which Vision Correction Procedure Is Right for You?</h1>
+        <p class="hero__intro" data-seq="2">LASIK, PRK, EVO ICL or lens replacement? Take our short <span class="hero__word">self-test</span> to help our surgical team identify which vision correction options may be best for you.</p>
+      </div>
+
+      <!-- The field names are the Drupal webform's machine names, so past
+           submissions still line up. On the live site the form posts there. -->
+      <form class="test" id="selftest" action="#" method="post" aria-label="Vision Correction Self-Test" data-seq="3">
+        <div class="test__progress" hidden>
+          <p class="test__count"></p>
+          <div class="test__track" aria-hidden="true"><span class="test__fill"></span></div>
+        </div>
+
+        <div class="test__steps">
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">1. </span>How old are you?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="what_is_your_age_" value="Under 21"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Under 21</span></label>
+              <label class="answer"><input type="radio" name="what_is_your_age_" value="21–39"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>21–39</span></label>
+              <label class="answer"><input type="radio" name="what_is_your_age_" value="40–45"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>40–45</span></label>
+              <label class="answer"><input type="radio" name="what_is_your_age_" value="46–59"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>46–59</span></label>
+              <label class="answer"><input type="radio" name="what_is_your_age_" value="60 or older"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>60 or older</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">2. </span>Without glasses or contacts, what do you have trouble seeing?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="trouble_seeing" value="Things far away"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Things far away</span></label>
+              <label class="answer"><input type="radio" name="trouble_seeing" value="Things up close"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Things up close</span></label>
+              <label class="answer"><input type="radio" name="trouble_seeing" value="Both near and far"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Both near and far</span></label>
+              <label class="answer"><input type="radio" name="trouble_seeing" value="Not sure"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">3. </span>How strong is your glasses or contact lens prescription?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="prescription_strength" value="Mild"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Mild</span></label>
+              <label class="answer"><input type="radio" name="prescription_strength" value="Moderate"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Moderate</span></label>
+              <label class="answer"><input type="radio" name="prescription_strength" value="Strong"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Strong</span></label>
+              <label class="answer"><input type="radio" name="prescription_strength" value="Not sure"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Not sure</span></label>
+            </div>
+            <div class="field">
+              <label for="f-rx">Enter your prescription if you know it. <span class="field__opt">(Optional)</span></label>
+              <input id="f-rx" name="prescription_number" type="text" autocomplete="off">
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">4. </span>Do you use reading glasses, bifocals or progressive lenses?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="reading_glasses" value="Yes"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Yes</span></label>
+              <label class="answer"><input type="radio" name="reading_glasses" value="No"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>No</span></label>
+              <label class="answer"><input type="radio" name="reading_glasses" value="I take my glasses off to read"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>I take my glasses off to read</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">5. </span>Has your prescription changed within the past year?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="prescription_changed" value="Yes"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Yes</span></label>
+              <label class="answer"><input type="radio" name="prescription_changed" value="No"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>No</span></label>
+              <label class="answer"><input type="radio" name="prescription_changed" value="Not sure"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step" data-exclusive="None of the above">
+            <legend class="test__title" tabindex="-1"><span class="test__num">6. </span>Have you experienced any of the following?</legend>
+            <p class="test__hint">Select all that apply.</p>
+            <div class="answers answers--pairs">
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="Glare or halos around lights"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Glare or halos around lights</span></label>
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="Difficulty driving at night"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Difficulty driving at night</span></label>
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="Cloudy or faded vision"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Cloudy or faded vision</span></label>
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="Dry or irritated eyes"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Dry or irritated eyes</span></label>
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="Discomfort wearing contacts"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Discomfort wearing contacts</span></label>
+              <label class="answer"><input type="checkbox" name="symptoms[]" value="None of the above"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>None of the above</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step" data-exclusive="None of the above|Not sure">
+            <legend class="test__title" tabindex="-1"><span class="test__num">7. </span>Have you ever been diagnosed with any of the following?</legend>
+            <p class="test__hint">Select all that apply.</p>
+            <div class="answers answers--pairs">
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Astigmatism"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Astigmatism</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Thin or irregular corneas"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Thin or irregular corneas</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Keratoconus"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Keratoconus</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Cataracts"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Cataracts</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Glaucoma or another eye condition"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Glaucoma or another eye condition</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="None of the above"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>None of the above</span></label>
+              <label class="answer"><input type="checkbox" name="diagnoses[]" value="Not sure"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Not sure</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step" data-exclusive="None of the above">
+            <legend class="test__title" tabindex="-1"><span class="test__num">8. </span>Have you previously had eye surgery or been told you are not a candidate for LASIK?</legend>
+            <p class="test__hint">Select all that apply.</p>
+            <div class="answers answers--pairs">
+              <label class="answer"><input type="checkbox" name="surgery_or_candidacy[]" value="Previous LASIK, PRK or RK"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Previous LASIK, PRK or RK</span></label>
+              <label class="answer"><input type="checkbox" name="surgery_or_candidacy[]" value="Previous cataract surgery"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Previous cataract surgery</span></label>
+              <label class="answer"><input type="checkbox" name="surgery_or_candidacy[]" value="Other eye surgery"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Other eye surgery</span></label>
+              <label class="answer"><input type="checkbox" name="surgery_or_candidacy[]" value="Told I am not a LASIK candidate"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Told I am not a LASIK candidate</span></label>
+              <label class="answer"><input type="checkbox" name="surgery_or_candidacy[]" value="None of the above"><span class="answer__row"><span class="answer__mark answer__mark--box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>None of the above</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1"><span class="test__num">9. </span>What is your primary vision correction goal?</legend>
+            <div class="answers">
+              <label class="answer"><input type="radio" name="primary_goal" value="See clearly at a distance without glasses"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>See clearly at a distance without glasses</span></label>
+              <label class="answer"><input type="radio" name="primary_goal" value="Read without reading glasses"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Read without reading glasses</span></label>
+              <label class="answer"><input type="radio" name="primary_goal" value="Reduce my dependence on glasses at all distances"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Reduce my dependence on glasses at all distances</span></label>
+              <label class="answer"><input type="radio" name="primary_goal" value="Stop wearing contact lenses"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Stop wearing contact lenses</span></label>
+              <label class="answer"><input type="radio" name="primary_goal" value="Improve my overall quality of vision"><span class="answer__row"><span class="answer__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Improve my overall quality of vision</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="test__step">
+            <legend class="test__title" tabindex="-1">Let’s Explore Your Options</legend>
+            <div class="fields">
+              <div class="field" data-required>
+                <label for="f-first">First Name<span class="field__star" aria-hidden="true">*</span></label>
+                <input id="f-first" name="first_name" type="text" autocomplete="given-name" required aria-describedby="err-f-first">
+                <p class="field__error" id="err-f-first" hidden>Enter your first name.</p>
+              </div>
+              <div class="field" data-required>
+                <label for="f-last">Last Name<span class="field__star" aria-hidden="true">*</span></label>
+                <input id="f-last" name="last_name" type="text" autocomplete="family-name" required aria-describedby="err-f-last">
+                <p class="field__error" id="err-f-last" hidden>Enter your last name.</p>
+              </div>
+              <div class="field" data-required>
+                <label for="f-email">Email<span class="field__star" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-f-email">
+                <p class="field__error" id="err-f-email" hidden>Enter an email address, like name@example.com.</p>
+              </div>
+              <div class="field" data-required>
+                <label for="f-phone">Phone Number<span class="field__star" aria-hidden="true">*</span></label>
+                <input id="f-phone" name="phone_number" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-f-phone">
+                <p class="field__error" id="err-f-phone" hidden>Enter a 10-digit phone number.</p>
+              </div>
+            </div>
+            <!-- The site's reCAPTCHA renders here on the live Drupal form. -->
+          </fieldset>
+        </div>
+
+        <div class="test__actions">
+          <button class="test__back" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>Back</button>
+          <button class="btn btn--solid test__next" type="button" hidden>Next
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--solid test__send" type="submit">Submit My Self-Test
+            <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <div class="test__after">
+          <p>Our vision correction team will review your answers and contact you to discuss your options.</p>
+          <p class="fine">This self-test is a preliminary screening. A comprehensive eye examination is required to confirm surgical candidacy.</p>
+        </div>
+
+        <!-- [PENDING: the approved confirmation message, in js/self-test.js.] -->
+        <p class="test__status" role="status" tabindex="-1" hidden></p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ===== FOOTER — shared by every Silk Vision page; do not edit per page == -->
+<footer class="site-footer" aria-labelledby="footer-title">
+  <h2 class="sr-only" id="footer-title">Silk Vision &amp; Surgical Center</h2>
+
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <img src="images/logo-white.png" width="200" height="50" alt="Silk Vision &amp; Surgical Center">
+    </div>
+
+    <div class="footer-offices">
+      <div class="office">
+        <h3>Annandale office</h3>
+        <p>3301 Woodburn Rd<br>Suite 308<br>Annandale, VA 22003</p>
+        <a href="https://maps.app.goo.gl/pcg77yQvGUgRG6GPA" target="_blank" rel="noopener"
+           aria-label="Review the Annandale office on Google">Review us on Google</a>
+      </div>
+      <div class="office">
+        <h3>Manassas office</h3>
+        <p>8405 Dorsey Circle<br>Suite 101<br>Manassas, VA 20110</p>
+        <a href="https://g.page/r/CWlAzNggLTwJEBA" target="_blank" rel="noopener"
+           aria-label="Review the Manassas office on Google">Review us on Google</a>
+      </div>
+      <div class="office">
+        <h3>LASIK center</h3>
+        <p>3301 Woodburn Rd<br>Suite 210<br>Annandale, VA 22003</p>
+      </div>
+      <div class="office">
+        <h3>Office hours</h3>
+        <p>Monday – Friday<br>8:30am – 4:30pm</p>
+        <a class="footer-phone" href="tel:+17038769700">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(703)&nbsp;876-9700
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-legal">
+    <div class="wrap">
+      <p class="footer-disclaimer">The material contained on this site is for informational
+        purposes only and is not intended to be a substitute for professional medical advice,
+        diagnosis or treatment. Individual results and recovery times vary. Always seek the advice
+        of your physician or other qualified healthcare provider.</p>
+      <div class="footer-meta">
+        <p>Copyright © 2026 Silk Vision &amp; Surgical Center. All rights reserved.</p>
+        <p><a href="https://www.silkvision.net/sitemap">Sitemap</a></p>
+        <p><a href="https://www.imageworkscreative.com" target="_blank" rel="noopener">Web design by ImageWorks Creative</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Phones only: the hero's two actions, once it has scrolled away. -->
+<div class="sticky-cta html-wrapper" id="stickyCta" data-shown="false">
+  <a class="sticky-cta__book" href="https://www.mypatientvisit.com/onlinescheduling/#/scheduler/schedule?practiceid=b46123f5-99ee-4f66-969c-fe650949c344">Book consultation</a>
+  <a class="sticky-cta__call" href="tel:+17038769700"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+</div>
+
+</div>
+</body>
+</html>

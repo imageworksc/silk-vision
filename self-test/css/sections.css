@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Sections — the hero, the shared footer, and large screens
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero
+   The photograph under the shared navy scrim, with the question the page
+   answers on the left and the self-test itself on the right: the first
+   question is on screen when the page opens. Stacked below 64rem.
+   The photograph is cropped to its right side: the practice's name is
+   stitched on the uniform at the left and would run behind the title.
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding-block: var(--s-7) var(--s-8);
+  /* [PENDING: move to Cloudinary.] */
+  background: var(--ink-800) url('../images/hero-1400.jpg') 50% 30% / cover no-repeat;
+  isolation: isolate;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(1 34 58 / .86);
+}
+
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .hero__grid { max-inline-size: 76rem; }  /* one column, the card as wide as its answers need */
+}
+@media (min-width: 64rem) {
+  .hero { padding-block: var(--s-8) var(--s-9); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 56rem); gap: var(--s-8); }
+  /* Centred against the card while it holds one question; with all nine
+     showing (no script) the title stays at the top. */
+  .hero__grid:has(.test[data-ready]) { align-items: center; }
+}
+
+.hero__copy { gap: var(--s-4); }
+.hero h1 {
+  max-width: 11em;
+  font-size: clamp(3.2rem, 2.6vw + 1.6rem, 5.2rem);  /* 32 → 52 */
+  font-weight: 700;
+}
+#sv-main .hero__label { font-family: var(--font); font-weight: 600; color: var(--cyan-300); }
+#sv-main .hero__intro { max-width: 46ch; color: var(--on-dark-soft); }
+.hero__word { white-space: nowrap; }  /* never split at its hyphen */
+
+/* --------------------------------------------------------------------------
+   Footer
+   One element, two bars: contact above, legal below.
+
+   The footer runs its own type scale, smaller than the page's. Body copy
+   upstairs holds a 16px floor because the reader is usually past sixty;
+   down here the content is contact details and legal, which is reference
+   material rather than reading, and at page sizes it shouted.
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  /* Darker than the dark bands, so the footer reads as the end of the page
+     rather than as one more band. */
+  background: var(--ink-900);
+  color: rgb(255 255 255 / .6);
+  font-size: 1.4rem;                /* 14px */
+  line-height: 1.6;
+  --heading: var(--white);
+  --hairline: rgb(255 255 255 / .1);
+}
+.site-footer a { color: rgb(255 255 255 / .72); }
+.site-footer a:hover { color: var(--white); }
+
+.footer-main {
+  display: grid;
+  gap: var(--s-7);
+  padding-block: var(--s-8) var(--s-7);
+}
+@media (min-width: 60rem) {
+  .footer-main {
+    grid-template-columns: minmax(16rem, .8fr) 3fr;
+    gap: var(--s-8);
+  }
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+.footer-brand img { inline-size: 15.2rem; block-size: auto; }
+
+.footer-offices {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(15.2rem, 100%), 1fr));
+}
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .footer-offices { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 75rem) {
+  .footer-offices { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* A tracked label, not a heading with a rule under it. The border under
+   every column was four horizontal lines fighting the four addresses. */
+.office h3 {
+  font-size: 1.1rem;               /* 11px */
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / .42);
+  margin-block-end: var(--s-2);
+}
+.office p { font-size: 1.4rem; color: rgb(255 255 255 / .78); }
+
+.office a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);        /* a standalone target, not a word in a sentence */
+  font-size: 1.3rem;               /* 13px */
+  color: rgb(255 255 255 / .55);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.office a:not(.btn):hover { color: var(--white); }
+
+/* Now the last line of the opening-hours block rather than a thing under the
+   logo: when you can reach them is the question the number answers.
+
+   Written as .office a.footer-phone, and placed after the rule it has to
+   beat. `.office a:not(.btn)` is (0,2,1); a lone class is (0,2,0) and loses,
+   which handed the number the office links' 13px, 55% white and underline.
+   It is the one thing in this footer somebody might need in a hurry, so it
+   keeps its own treatment. */
+.office a.footer-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  margin-block-start: var(--s-1);
+  font-size: 1.5rem;               /* 15px */
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: none;
+}
+.footer-phone .ico { inline-size: 1.6rem; block-size: 1.6rem; color: rgb(255 255 255 / .45); }
+
+/* The legal bar, centred. It is the one block on the page with no reading
+   order to protect — a disclaimer, a copyright line and two links — so
+   ranging it left only made it look like the start of a column that never
+   arrived.
+
+   max-width:none is still the point of the disclaimer: p carries the 62ch
+   measure by default, which left it stopping halfway across. It stops at the
+   shell's gutters like everything else. */
+.footer-legal {
+  border-block-start: 1px solid var(--hairline);
+  padding-block: var(--s-5) var(--s-6);
+  text-align: center;
+}
+/* The bar stays full width — border, padding and centring are unchanged —
+   but the text inside it stops at 75ch. It was setting 97 characters to the
+   line, which is past the point where the eye reliably finds the start of
+   the next one. Full width was the ask; 97ch was a side effect of it. */
+.footer-disclaimer {
+  max-width: 75ch;
+  margin-inline: auto;
+  font-size: 1.2rem;                 /* 12px */
+  line-height: 1.65;
+  color: rgb(255 255 255 / .38);
+  text-wrap: pretty;
+}
+/* justify-content, not just text-align: these are flex items, and text-align
+   on the parent does not place them. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--s-5);
+  margin-block-start: var(--s-2);
+}
+.footer-meta p {
+  max-width: none;
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / .38);
+}
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  font-size: 1.2rem;
+  color: rgb(255 255 255 / .5);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Phones — full-width buttons keep their label on one line
+   --------------------------------------------------------------------------
+   At the desktop's 48px a side, "Schedule a consultation" and "Compare your
+   options with Dr. Silk" broke in two inside a 350px button, and the broken
+   label took the whole width and shoved the arrow against the edge. */
+
+/* One line, always: less padding, no wrapping. */
+@media (max-width: 47.99rem) {
+  .btn { padding-inline: var(--s-4); gap: var(--s-2); white-space: nowrap; letter-spacing: 0; }
+  .sticky-cta { grid-template-columns: 3fr 2fr; }
+  .sticky-cta a { white-space: nowrap; }
+}
+
+/* ==========================================================================
+   Large screens — the page grows with the screen past 1920
+   ==========================================================================
+   Every measure on the page is in rem, so letting the root size follow the
+   viewport past 120rem scales the whole layout as one: a 4K or 5K screen at
+   1x sees the 1920 page, larger and sharper, instead of a 1248px column
+   floating in a field of white. max() keeps a reader's own larger default. */
+
+@media (min-width: 120rem) {
+  html { font-size: max(62.5%, 100vw / 192); }
+  /* The 44px target grows with the rest, or rows tighten and the icons
+     centred on them drift off their line. At 1920 it is still 44. */
+  :root { --tap: 4.4rem; }
+  .hero { background-image: url('../images/hero-2300.jpg'); }
+}

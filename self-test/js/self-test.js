@@ -1,0 +1,141 @@
+/* ==========================================================================
+   The self-test
+   Without this file the form still works: every question shows and the
+   browser checks the required fields. With it, the card asks one question
+   at a time, says what is wrong in words under each field, and "None of
+   the above" clears the other boxes (and the other way round).
+   ========================================================================== */
+
+'use strict';
+
+const setupSelfTest = () => {
+  const form = document.getElementById('selftest');
+  if (!form) return;
+
+  const steps = [...form.querySelectorAll('.test__step')];
+  const last = steps.length - 1;
+  const progress = form.querySelector('.test__progress');
+  const count = form.querySelector('.test__count');
+  const fill = form.querySelector('.test__fill');
+  const back = form.querySelector('.test__back');
+  const next = form.querySelector('.test__next');
+  const send = form.querySelector('.test__send');
+  const after = form.querySelector('.test__after');
+  const status = form.querySelector('.test__status');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const ADVANCE_MS = 320;  // long enough to see the answer take its colour
+
+  let current = 0;
+  let timer = 0;
+
+  /* ---------- One question at a time ---------- */
+
+  const show = (i) => {
+    clearTimeout(timer);
+    current = Math.min(Math.max(i, 0), last);
+    steps.forEach((step, n) => { step.hidden = n !== current; });
+    back.hidden = current === 0;
+    next.hidden = current === last;
+    send.hidden = current !== last;
+    after.hidden = current !== last;
+    count.textContent = current === last ? 'Last step' : `Question ${current + 1} of ${last}`;
+    fill.style.setProperty('--p', (current + 1) / steps.length);
+  };
+
+  // Moving puts the focus on the new question, so a screen reader reads it
+  // and the next Tab lands on its first answer. The card comes back to the
+  // top of the screen only if its top has scrolled away.
+  const go = (i) => {
+    form.dataset.moving = '';
+    show(i);
+    steps[current].querySelector('.test__title').focus({ preventScroll: true });
+    const landing = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    if (form.getBoundingClientRect().top < landing) {
+      form.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
+  next.addEventListener('click', () => go(current + 1));
+  back.addEventListener('click', () => go(current - 1));
+
+  // A tap on a single answer moves on by itself. Only a pointer does it
+  // (detail is 0 from the keyboard, where the arrows pass through every
+  // answer), and only where there is nothing else to fill in.
+  form.addEventListener('click', (e) => {
+    if (!e.target.matches('input[type="radio"]') || e.detail === 0) return;
+    if (steps[current].querySelector('.field')) return;
+    const from = current;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (current === from) go(from + 1); }, ADVANCE_MS);
+  });
+
+  /* ---------- Answers that rule out the others ---------- */
+
+  form.querySelectorAll('[data-exclusive]').forEach((step) => {
+    const solo = step.dataset.exclusive.split('|');
+    const boxes = [...step.querySelectorAll('input[type="checkbox"]')];
+    step.addEventListener('change', ({ target }) => {
+      if (!target.checked) return;
+      boxes.forEach((box) => {
+        if (box !== target && (solo.includes(target.value) || solo.includes(box.value))) box.checked = false;
+      });
+    });
+  });
+
+  /* ---------- Contact details ---------- */
+
+  const fields = [...form.querySelectorAll('.field[data-required]')];
+  const inputOf = (field) => field.querySelector('input');
+
+  const isValid = (field) => {
+    const input = inputOf(field);
+    const value = input.value.trim();
+    if (!value) return false;
+    if (input.type === 'email') return input.validity.valid;
+    if (input.type === 'tel') return value.replace(/\D/g, '').length >= 10;
+    return true;
+  };
+  const check = (field) => {
+    const ok = isValid(field);
+    field.toggleAttribute('data-invalid', !ok);
+    field.querySelector('.field__error').hidden = ok;
+    inputOf(field).setAttribute('aria-invalid', String(!ok));
+    return ok;
+  };
+
+  fields.forEach((field) => {
+    // A field marked wrong clears as soon as it is right. Leaving one that
+    // has been filled in checks it; leaving an empty one does not, so
+    // tabbing through never paints the form red.
+    inputOf(field).addEventListener('input', () => { if (field.hasAttribute('data-invalid')) check(field); });
+    inputOf(field).addEventListener('blur', () => { if (inputOf(field).value.trim()) check(field); });
+  });
+
+  form.addEventListener('submit', (e) => {
+    // Enter in an earlier question's field means "next", not "send".
+    if (current !== last) {
+      e.preventDefault();
+      go(current + 1);
+      return;
+    }
+    const wrong = fields.filter((field) => !check(field));
+    if (wrong.length) {
+      e.preventDefault();
+      inputOf(wrong[0]).focus();
+      return;
+    }
+    /* PREVIEW ONLY: the live page posts to the Drupal webform instead. */
+    e.preventDefault();
+    form.dataset.sent = '';
+    status.hidden = false;
+    status.textContent = 'Thanks — your answers are in. [Add the approved confirmation message.]';
+    status.focus();
+  });
+
+  form.noValidate = true;
+  form.dataset.ready = '';
+  progress.hidden = false;
+  show(0);
+};
+
+setupSelfTest();

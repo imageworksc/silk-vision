@@ -1,0 +1,45 @@
+# Silk Vision — Vision Correction Self-Test (staging)
+
+The self-test as a page of its own. The questions, answers and notes are the
+client's draft, word for word and in the same order; the design is new, on the
+shared Silk Vision system (tokens, type, header and footer as on the Cosmetic
+& Oculoplastic page).
+
+Staging URL: https://imageworksc.github.io/silk-vision/self-test/
+
+## Structure
+
+```
+index.html
+css/   fonts → tokens → base → menu → components → sections → type → motion
+js/main.js  js/menu.js  js/self-test.js
+fonts/  images/  favicons
+```
+
+The card is `.test`, at the end of `css/components.css`; the hero around it is
+in `css/sections.css`.
+
+## How it works
+
+- One question at a time: nine, then the contact details. Without JavaScript
+  the whole form shows, numbered.
+- Tapping an answer moves on by itself where only one can be chosen. It does
+  not with the keyboard, nor on question 3, which has an optional field.
+- "None of the above" and "Not sure" clear the other answers, and the reverse.
+- Questions can be skipped, as in the draft. The four contact fields are
+  required and say what is wrong in words.
+- Field names are the ones in the draft.
+
+Words added for the steps: "Question 1 of 9", "Last step", "Back", "Next", and
+the messages under the contact fields.
+
+## Pending
+
+- **The form sends nothing.** `js/self-test.js` stops the submit on this
+  preview; connect it to the Drupal form, with its reCAPTCHA.
+- The approved confirmation message (a visible placeholder in brackets).
+- The final URL, and redirects from the two current tests
+  (`/lasik-self-evaluation-test`, `/evo-icl-self-evaluation-test`) and their
+  Spanish versions.
+- Hero photograph to Cloudinary; a share image (`og:image`).
+- Remove `noindex` at launch.
