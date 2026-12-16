@@ -142,6 +142,7 @@
   pointer-events: none;
   transition: opacity .6s var(--ease-soft);
 }
+.band--tint .found::before { background: var(--white); }  /* lilac clashes with the blue ground */
 .found[data-lit]::before { opacity: 1; transition-duration: .3s; }
 
 /* --------------------------------------------------------------------------
