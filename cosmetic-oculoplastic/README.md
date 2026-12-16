@@ -19,7 +19,8 @@ fonts/  images/  favicons
 This page's own components are at the end of `css/components.css` ("The
 cosmetic set"), in page order:
 
-- `.wrap--read`, a centred 840px column, used by the services list,
+- `.wrap--read`, a centred 840px column, used by the services list and the
+  introduction,
 - `.topics`, ruled rows of a name and its jump links: the concerns list, and with
   `.topic--list` (icon, bulleted list) the services,
 - `.eye`, the eye drawings. One eye in parts (the `eye-*` ids in the icon sheet

@@ -253,12 +253,14 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .btn--unlinked:hover .ico--arrow { transform: none; }
 
 /* --------------------------------------------------------------------------
-   Reading column — a section that is only a title, a line and a list sits in
-   a centred 840px column, its text still left-aligned, so the rows are not
-   stretched across the whole container with nothing on their right.
+   Reading column — a section that is only text (the services list, the
+   introduction) sits in a centred 840px column, still left-aligned, so it is
+   not stretched across the container with nothing on its right.
    -------------------------------------------------------------------------- */
 
 .wrap--read { max-width: calc(84rem + 2 * var(--gutter)); }
+/* The column is the measure: the copy fills it, the titles too. */
+#sv-main .wrap--read :is(h2, p, .head, .prose) { max-width: none; }
 
 /* --------------------------------------------------------------------------
    Topics — ruled rows: a name and the treatments it leads to, each a jump
