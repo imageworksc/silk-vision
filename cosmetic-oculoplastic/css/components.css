@@ -279,8 +279,9 @@ a.more:hover .ico { transform: translateX(.48rem); }
 }
 .topic a:hover { color: var(--plum-600); text-decoration-color: currentColor; }
 
-/* With an icon: it holds the left, centred on the name and its links. */
-.topic--icon { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-5); align-items: center; }
+/* With an icon: it holds the left, centred on the name and its links, the
+   pair set in a little from the ends of the rules. */
+.topic--icon { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-5); align-items: center; padding-inline-start: var(--s-5); }
 .topic--icon .ico {
   grid-row: span 2;
   inline-size: 4.8rem;
@@ -291,7 +292,7 @@ a.more:hover .ico { transform: translateX(.48rem); }
 }
 .topic--icon:is(:hover, :focus-within) .ico { color: var(--plum-600); }
 @media (max-width: 39.99rem) {
-  .topic--icon { column-gap: var(--s-4); }
+  .topic--icon { column-gap: var(--s-4); padding-inline-start: var(--s-2); }
   .topic--icon .ico { align-self: start; inline-size: 3.6rem; block-size: 3.6rem; stroke-width: 1.5; }
 }
 
