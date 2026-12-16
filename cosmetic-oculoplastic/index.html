@@ -72,17 +72,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=13">
-<link rel="stylesheet" href="css/tokens.css?v=13">
-<link rel="stylesheet" href="css/base.css?v=13">
-<link rel="stylesheet" href="css/menu.css?v=13">
-<link rel="stylesheet" href="css/components.css?v=13">
-<link rel="stylesheet" href="css/sections.css?v=13">
-<link rel="stylesheet" href="css/type.css?v=13">
-<link rel="stylesheet" href="css/motion.css?v=13">
+<link rel="stylesheet" href="css/fonts.css?v=14">
+<link rel="stylesheet" href="css/tokens.css?v=14">
+<link rel="stylesheet" href="css/base.css?v=14">
+<link rel="stylesheet" href="css/menu.css?v=14">
+<link rel="stylesheet" href="css/components.css?v=14">
+<link rel="stylesheet" href="css/sections.css?v=14">
+<link rel="stylesheet" href="css/type.css?v=14">
+<link rel="stylesheet" href="css/motion.css?v=14">
 
-<script src="js/main.js?v=13" defer></script>
-<script src="js/menu.js?v=13" defer></script>
+<script src="js/main.js?v=14" defer></script>
+<script src="js/menu.js?v=14" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -360,29 +360,41 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES — the whole list before any detail, in the same ruled
-       rows as the concerns: each treatment jumps to its own entry ======= -->
+  <!-- ===== SERVICES — the whole list before any detail, in the reading
+       column: each group in a ruled row, its treatments one to a line, every
+       one jumping to its own entry ====================================== -->
   <section class="band" id="services" aria-labelledby="services-title">
-    <div class="wrap stack stack--loose">
+    <div class="wrap wrap--read stack stack--loose">
       <div class="stack head" data-reveal>
         <h2 id="services-title">Explore Our Cosmetic &amp; Oculoplastic Services</h2>
         <p class="lead lead--wide">From refreshing your appearance to correcting eyelid conditions that affect your vision and comfort, our treatments are tailored to your individual needs.</p>
       </div>
       <ul class="topics full" data-reveal>
-        <li class="topic topic--icon">
+        <li class="topic topic--list">
           <svg class="ico" aria-hidden="true"><use href="#i-lift"/></svg>
           <h3>Cosmetic Eyelid Surgery &amp; Brow Lifts</h3>
-          <p><a href="#upper-eyelid-lift">Upper Eyelid Lift</a> <a href="#lower-eyelid-lift">Lower Eyelid Lift</a> <a href="#brow-lift">Brow Lift</a></p>
+          <ul>
+            <li><a href="#upper-eyelid-lift">Upper Eyelid Lift</a></li>
+            <li><a href="#lower-eyelid-lift">Lower Eyelid Lift</a></li>
+            <li><a href="#brow-lift">Brow Lift</a></li>
+          </ul>
         </li>
-        <li class="topic topic--icon">
+        <li class="topic topic--list">
           <svg class="ico" aria-hidden="true"><use href="#i-repair"/></svg>
           <h3>Functional &amp; Reconstructive Procedures</h3>
-          <p><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a> <a href="#entropion">Entropion</a> <a href="#ectropion">Ectropion</a> <a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></p>
+          <ul>
+            <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></li>
+            <li><a href="#entropion">Entropion</a></li>
+            <li><a href="#ectropion">Ectropion</a></li>
+            <li><a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></li>
+          </ul>
         </li>
-        <li class="topic topic--icon">
+        <li class="topic topic--list">
           <svg class="ico" aria-hidden="true"><use href="#i-syringe"/></svg>
           <h3>Non-Surgical Cosmetic Treatments</h3>
-          <p><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></p>
+          <ul>
+            <li><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></li>
+          </ul>
         </li>
       </ul>
     </div>
