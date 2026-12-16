@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Components — icons, buttons, progress, frames, FAQ, sticky bar, and this
+   page's own set at the end
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Icons
+   Original line drawings, 24×24, 1.8 stroke in currentColor, so every icon
+   takes the colour of whatever it sits in.
+   -------------------------------------------------------------------------- */
+
+.ico {
+  inline-size: 1.375em;
+  block-size: 1.375em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   --r-md, not --r-pill. A fully rounded button is the default of every page
+   builder and every generated layout, and at 64px tall it was reading as one.
+   10px is off the pill and still soft, and it is the radius the icon wells
+   already use, so the two agree.
+
+   The pill radius is still right for a circle — the tick badge, the seal,
+   the plum discs. It is not right for a rectangle.
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-block-size: 5.6rem;
+  min-inline-size: var(--tap);
+  padding-inline: var(--s-7);
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: .01em;
+  /* Not 1. Most buttons here are one line and min-block-size sets their
+     height anyway, but "Learn about cataract surgery" wraps in a card on a
+     phone, and at a leading of 1 the two lines touch. */
+  line-height: 1.25;
+  text-wrap: balance;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--t-fast) var(--ease),
+              background-color var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+}
+.btn--lg { min-block-size: 6.4rem; padding-inline: var(--s-8); font-size: var(--t-body); }
+
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(-1px); }
+
+/* Flat: no plum glow, at rest or on hover. */
+.btn--solid {
+  background: var(--fill-action);
+  color: var(--white);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--hairline);
+  color: var(--heading);
+}
+.btn--ghost:hover { border-color: var(--blue-400); background: var(--pale-100); }
+
+.band--deep .btn--ghost,
+.hero .btn--ghost { border-color: rgb(255 255 255 / .45); color: var(--white); }
+.band--deep .btn--ghost:hover,
+.hero .btn--ghost:hover { background: rgb(255 255 255 / .12); border-color: var(--white); }
+
+/* The arrow slides on hover — the one micro-interaction every CTA shares. */
+.btn .ico--arrow { transition: transform var(--t-mid) var(--ease-spring); }
+.btn:hover .ico--arrow { transform: translateX(.48rem); }
+
+/* --------------------------------------------------------------------------
+   Reading progress — a hairline that fills as the page is read
+   -------------------------------------------------------------------------- */
+
+.progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 200;
+  background: var(--fill-accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Frame — the box a photograph or a video sits in. --r-lg like a card,
+   --shadow-md for depth.
+   -------------------------------------------------------------------------- */
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--ink-800);
+  box-shadow: var(--shadow-md);
+  isolation: isolate;
+}
+.frame > img,
+.frame > video {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.frame--portrait { aspect-ratio: 4 / 5; }
+
+.band--deep .frame { box-shadow: none; border: 1px solid var(--hairline-dark); }
+
+/* --------------------------------------------------------------------------
+   FAQ — <details name="faq">, so only one is open at a time without a line
+   of script, and every answer is in the document for search and for
+   find-in-page whether it is open or not.
+   -------------------------------------------------------------------------- */
+
+.faq { inline-size: 100%; border-block-start: 1px solid var(--hairline); }
+.faq details { border-block-end: 1px solid var(--hairline); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+  min-block-size: var(--tap);
+  padding-block: var(--s-5);
+  font-size: var(--t-body);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--heading);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--t-fast) var(--ease);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--plum-600); }
+.faq summary:active { opacity: .62; }
+/* The chevron is the state: down while shut, up while open. */
+.faq summary .ico {
+  color: var(--plum-600);
+  transition: transform var(--t-mid) var(--ease);
+}
+.faq details[open] summary .ico { transform: rotate(180deg); }
+/* Closing: the chevron turns back as the row starts to shut (main.js). */
+.faq details.is-closing summary .ico { transform: none; }
+.faq details p {
+  padding-block-end: var(--s-5);
+  font-size: var(--t-sm);
+  color: var(--text-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Fine print — a note one step below the body copy, in the soft text colour.
+   -------------------------------------------------------------------------- */
+
+.fine { font-size: var(--t-sm); color: var(--text-soft); }
+
+/* --------------------------------------------------------------------------
+   Sticky call bar — phones only, and only once the hero's own two buttons
+   have scrolled away. Two halves, the same two actions.
+   -------------------------------------------------------------------------- */
+
+.sticky-cta {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 150;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 -4px 16px rgb(1 53 89 / .18);
+  transform: translateY(100%);
+  transition: transform var(--t-mid) var(--ease);
+}
+.sticky-cta[data-shown="true"] { transform: none; }
+.sticky-cta a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: 5.6rem;
+  padding-inline: var(--s-3);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+}
+.sticky-cta a:active { opacity: .8; }
+.sticky-cta__book { background: var(--fill-action); }
+.sticky-cta__call { background: var(--ink-900); }
+.sticky-cta .ico { inline-size: 1.8rem; block-size: 1.8rem; }
+
+@media (max-width: 47.99rem) {
+  .sticky-cta { display: grid; }
+  body { padding-block-end: 5.6rem; }
+}
+
+/* Off screen it is also out of the tab order: visibility waits for the
+   slide to finish on the way out and is restored at once on the way in. */
+.sticky-cta { visibility: hidden; transition: transform var(--t-mid) var(--ease), visibility 0s linear var(--t-mid); }
+.sticky-cta[data-shown="true"] { visibility: visible; transition-delay: 0s; }
+
+/* ==========================================================================
+   The cosmetic set
+   This page's own components, in page order, on the shared tokens.
+   Breakpoints: 48rem (phones), 60rem (the split), 64rem.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Text link — a treatment's way on to its own page. Without a page yet it
+   is a <span>: same type, same colour change under the pointer, but no
+   underline and no travelling arrow, since it goes nowhere.
+   -------------------------------------------------------------------------- */
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  font-family: var(--font);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--plum-600);
+  transition: color var(--t-fast) var(--ease);
+}
+.more .ico { inline-size: 1.15em; block-size: 1.15em; transition: transform var(--t-mid) var(--ease-spring); }
+.more:hover { color: var(--blue-500); }
+a.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+a.more:hover .ico { transform: translateX(.48rem); }
+
+/* The button whose page does not exist yet: it answers the pointer but does
+   not lift, and the cursor stays an arrow. */
+.btn--unlinked { cursor: default; }
+.btn--unlinked:hover, .btn--unlinked:active { transform: none; }
+.btn--unlinked:hover .ico--arrow { transform: none; }
+
+/* --------------------------------------------------------------------------
+   Services ledger — one ruled row per group: its name on the left, its
+   treatments in two columns on the right. Every treatment is a jump link,
+   so the whole line is the target.
+   -------------------------------------------------------------------------- */
+
+.ledger { border-block-end: 1px solid var(--hairline); }
+.ledger__row {
+  display: grid;
+  gap: var(--s-3) var(--s-8);
+  padding-block: var(--s-6);
+  border-block-start: 1px solid var(--hairline);
+}
+.ledger h3 { max-inline-size: 13em; }
+.ledger a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-block-size: 5.2rem;
+  padding-block: var(--s-2);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-700);
+  transition: color var(--t-fast) var(--ease);
+}
+.ledger a .ico { color: var(--plum-600); transition: transform var(--t-mid) var(--ease-spring); }
+.ledger a:hover { color: var(--plum-600); }
+.ledger a:hover .ico { transform: translateY(.4rem); }
+@media (min-width: 40rem) {
+  .ledger ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+}
+@media (min-width: 60rem) {
+  .ledger__row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  /* The name sits on the first link's line. */
+  .ledger h3 { padding-block-start: var(--s-2); }
+}
+
+/* --------------------------------------------------------------------------
+   The eye drawings — line work in the brand blue; plum is only ever the
+   area the treatment is about.
+   -------------------------------------------------------------------------- */
+
+.eye {
+  inline-size: 100%;
+  block-size: auto;
+  fill: none;
+  stroke: var(--blue-500);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.eye__white { fill: var(--white); stroke: none; }
+.eye__lid { stroke-width: 4; }
+.eye__iris { fill: var(--pale-200); }
+.eye__pupil { fill: var(--blue-500); stroke: none; }
+.eye__glint { fill: var(--white); stroke: none; }
+.eye__brow { fill: var(--blue-500); stroke: none; }
+.eye__mark { stroke: var(--plum-500); stroke-width: 2.4; }
+.eye__mark--area { fill: rgb(128 0 128 / .13); stroke-dasharray: 6 5; stroke-width: 2; }
+.eye__mark--line { stroke-dasharray: 6 5; }
+.eye__mark--solid { fill: var(--plum-100); }
+
+/* --------------------------------------------------------------------------
+   Procedures — drawing, name, what it does, the link. Three across for the
+   cosmetic ones, two by two for the conditions; hairlines between, no
+   boxes. Phones: one under the other.
+   -------------------------------------------------------------------------- */
+
+.procs { display: grid; }
+.proc {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  padding-block: var(--s-6);
+  border-block-start: 1px solid var(--hairline);
+}
+.procs--three .proc:first-child { padding-block-start: 0; border-block-start: 0; }
+.procs .proc:last-child { padding-block-end: 0; }
+.proc .eye { max-inline-size: 22rem; }
+.proc__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+#sv-main .proc__text p { color: var(--text-soft); }
+#sv-main p.proc__aka { margin-block-start: calc(var(--s-2) * -1); color: var(--text-faint); }
+.proc__text .more { margin-block-start: auto; }
+
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .procs--three .proc { grid-template-columns: 19rem minmax(0, 1fr); align-items: center; column-gap: var(--s-7); }
+}
+@media (min-width: 60rem) {
+  .procs--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Subgrid-free alignment: the drawing has one height, the text fills the
+     rest, and margin-auto puts the three links on one line. */
+  .procs--three .proc {
+    grid-template-rows: auto 1fr;
+    padding-block: 0;
+    border-block-start: 0;
+    padding-inline: var(--s-7);
+  }
+  .procs--three .proc:first-child { padding-inline-start: 0; }
+  .procs--three .proc:last-child { padding-inline-end: 0; }
+  .procs--three .proc + .proc { border-inline-start: 1px solid var(--hairline); }
+}
+
+@media (min-width: 30rem) {
+  .proc--row { grid-template-columns: 13.6rem minmax(0, 1fr); column-gap: var(--s-6); }
+}
+@media (max-width: 59.99rem) {
+  .procs--two .proc:first-child { padding-block-start: 0; border-block-start: 0; }
+}
+@media (max-width: 29.99rem) { .proc--row .eye { max-inline-size: 16rem; } }
+@media (min-width: 60rem) {
+  .procs--two { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-9); }
+  .procs--two .proc { padding-block: var(--s-7); }
+  .procs--two .proc:nth-child(-n + 2) { padding-block-start: 0; border-block-start: 0; }
+  .procs--two .proc:nth-child(n + 3) { padding-block-end: 0; }
+}
+@media (min-width: 72rem) { .proc--row { grid-template-columns: 17rem minmax(0, 1fr); } }
+
+/* The insurance line closes the list on its own rule. */
+#sv-main .insurance {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  inline-size: 100%;
+  max-width: none;
+  padding-block-start: var(--s-6);
+  border-block-start: 1px solid var(--hairline);
+  color: var(--text);
+}
+.insurance .ico { inline-size: 3.2rem; block-size: 3.2rem; color: var(--plum-600); stroke-width: 1.6; }
+
+/* --------------------------------------------------------------------------
+   Before / after — from the Ziplyft page
+   A native range input laid over the photographs, invisible, so the
+   keyboard, the screen reader and the fingertip all get the real control.
+   Script writes one custom property; the clip and the handle both read it.
+   -------------------------------------------------------------------------- */
+
+.ba {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--ink-800);
+  touch-action: pan-y;
+}
+/* !important: the theme's img { height: auto !important } under 1024px. */
+.ba img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  height: 100% !important;
+  object-fit: cover;
+}
+.ba__after { clip-path: inset(0 0 0 var(--pos)); }
+.ba__tag {
+  position: absolute;
+  inset-block-end: var(--s-3);
+  z-index: 3;
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--fill-scrim);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  pointer-events: none;
+}
+.ba__tag--before { inset-inline-start: var(--s-3); }
+.ba__tag--after { inset-inline-end: var(--s-3); }
+.ba__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--pos);
+  z-index: 4;
+  inline-size: 2px;
+  translate: -1px 0;
+  background: var(--white);
+  pointer-events: none;
+}
+.ba__knob {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border-radius: var(--r-pill);
+  background: var(--fill-action);
+  color: var(--white);
+  box-shadow: 0 0 0 3px var(--white);
+  transition: transform var(--t-mid) var(--ease-spring);
+}
+.ba__knob .ico { inline-size: 2rem; block-size: 2rem; }
+.ba__range {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+/* The input is invisible, so its focus ring would be too: the frame wears it. */
+.ba:has(.ba__range:focus-visible) { outline: 3px solid var(--white); outline-offset: 3px; }
+.ba:hover .ba__knob,
+.ba:has(.ba__range:focus-visible) .ba__knob { transform: scale(1.1); }
+
+/* --------------------------------------------------------------------------
+   Ziplyft's facts — five short lines in one ruled row, hairlines between.
+   Phones: a ruled list.
+   -------------------------------------------------------------------------- */
+
+.facts { display: grid; inline-size: 100%; border-block: 1px solid var(--hairline-dark); }
+#sv-main .facts li {
+  padding-block: var(--s-4);
+  font-family: var(--font);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--white);
+  text-wrap: balance;
+}
+.facts li + li { border-block-start: 1px solid var(--hairline-dark); }
+@media (min-width: 60rem) {
+  .facts { grid-template-columns: 1.25fr 1.1fr .9fr .9fr 1.35fr; padding-block: var(--s-5); }
+  #sv-main .facts li { padding-block: var(--s-2); padding-inline: var(--s-5); }
+  #sv-main .facts li:first-child { padding-inline-start: 0; }
+  #sv-main .facts li:last-child { padding-inline-end: 0; }
+  .facts li + li { border-block-start: 0; border-inline-start: 1px solid var(--hairline-dark); }
+}
+
+/* --------------------------------------------------------------------------
+   Concerns — the visitor's words on the right, one eye on the left that
+   answers them. At rest the skin areas and the lines show; pointing at a concern, or
+   tabbing into its links, leaves only its own. No script: :has() reads the
+   row's data-zone. A browser without :has() keeps the rest state.
+   -------------------------------------------------------------------------- */
+
+.finder { display: grid; gap: var(--s-6); }
+.finder__side { display: grid; gap: var(--s-6); align-content: start; }
+.finder__eye { max-inline-size: 34rem; }
+.finder__eye .eye__lid { stroke-width: 3.4; }
+.zone { transition: opacity var(--t-mid) var(--ease); }
+/* These trace parts already drawn in blue, so they wait for their row. */
+:is(.zone--brow, .zone--lid, .zone--rim) { opacity: 0; }
+.finder:has(.concern:is(:hover, :focus-within)) .zone { opacity: 0; }
+.finder:has([data-zone="hood"]:is(:hover, :focus-within)) .zone--hood,
+.finder:has([data-zone="bag"]:is(:hover, :focus-within)) .zone--bag,
+.finder:has([data-zone="tired"]:is(:hover, :focus-within)) :is(.zone--hood, .zone--bag),
+.finder:has([data-zone="droop"]:is(:hover, :focus-within)) :is(.zone--brow, .zone--lid),
+.finder:has([data-zone="lines"]:is(:hover, :focus-within)) .zone--lines,
+.finder:has([data-zone="lids"]:is(:hover, :focus-within)) :is(.zone--lid, .zone--rim) { opacity: 1; }
+
+.concerns { border-block-start: 1px solid var(--hairline); }
+.concern {
+  display: grid;
+  gap: var(--s-1);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--hairline);
+}
+.concern h3 { font-size: var(--t-lead); letter-spacing: -.015em; transition: color var(--t-fast) var(--ease); }
+.concern:is(:hover, :focus-within) h3 { color: var(--plum-600); }
+.concern p { display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
+.concern a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  text-decoration: underline;
+  text-decoration-color: var(--grey-300);
+  text-underline-offset: 4px;
+  transition: color var(--t-fast) var(--ease);
+}
+.concern a:hover { color: var(--plum-600); text-decoration-color: currentColor; }
+
+@media (min-width: 60rem) {
+  .finder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-10); }
+  /* The drawing stays beside whichever concern is being read. */
+  .finder__side { position: sticky; inset-block-start: calc(var(--s-11) + var(--s-2)); gap: var(--s-8); align-self: start; }
+  .finder__eye { max-inline-size: 46rem; }
+  /* The long label holds one line down to the split's narrowest. */
+  .finder .btn { padding-inline: var(--s-5); }
+}
+
+/* --------------------------------------------------------------------------
+   The goal line — the sentence the introduction exists for, at title size
+   in two lines: the first in the soft colour, the second in the heading's.
+   -------------------------------------------------------------------------- */
+
+#sv-main .goal {
+  max-width: none;
+  padding-block-start: var(--s-7);
+  border-block-start: 1px solid var(--hairline);
+  font-family: var(--font);
+  font-size: clamp(2.4rem, 2.1vw + 1.3rem, 4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: var(--ls-tight);
+  text-wrap: balance;
+  color: var(--text-faint);
+}
+.goal span { display: block; color: var(--plum-600); }
+
+/* --------------------------------------------------------------------------
+   Physician — the portrait beside the copy. Until the photograph arrives
+   its place is a labeled outline, so nobody mistakes it for finished.
+   -------------------------------------------------------------------------- */
+
+.physician { display: grid; gap: var(--s-7); }
+.photo-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-inline-size: 32rem;
+  inline-size: 100%;
+  border: 2px dashed rgb(255 255 255 / .35);
+  border-radius: var(--r-lg);
+  background: rgb(255 255 255 / .05);
+  color: var(--on-dark-soft);
+  font-size: var(--t-sm);
+}
+.physician__name { display: grid; gap: var(--s-1); }
+#sv-main .physician__name p { color: var(--cyan-300); }
+@media (min-width: 60rem) {
+  .physician { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-10); align-items: center; }
+  .photo-slot { max-inline-size: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Photographs and the closing call
+   -------------------------------------------------------------------------- */
+
+.frame--wide { aspect-ratio: 4 / 3; }
+/* Cropped toward the patient; the physician stays a shoulder at the edge. */
+.frame--consult { aspect-ratio: 1; }
+.frame--consult > img { object-position: 50% 22%; }
+
+.consult-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--tap);
+  font-family: var(--font);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+.consult-phone:hover { color: var(--plum-600); text-decoration: underline; text-underline-offset: 4px; }
+
+/* --------------------------------------------------------------------------
+   Phones — paired calls stack at one width, an easy thumb target.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 47.99rem) {
+  #sv-main .cluster { flex-direction: column; align-items: stretch; inline-size: 100%; }
+  #sv-main .btn { inline-size: 100%; }
+  /* A step down, so the longest label fits a 320px screen on one line. */
+  #sv-main .btn--lg { font-size: var(--t-sm); }
+  .consult-phone { justify-content: center; }
+  .frame--consult { aspect-ratio: 4 / 3; }
+  .frame--consult > img { object-position: 50% 12%; }
+}

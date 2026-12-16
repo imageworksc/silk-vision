@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Motion — keyframes, scroll reveals, and the reduced-motion contract
+   ==========================================================================
+   Loaded last so it can switch everything above off in one place.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Keyframes
+   -------------------------------------------------------------------------- */
+
+/* The hero headline comes into focus. This is the page's one idea: it is
+   what the procedure does. Blur only, no travel — moving a headline while
+   somebody is trying to read it defeats the point. The keyframes run FROM
+   the blurred state, so the finished frame is the element's normal one and
+   the text can never be left soft. */
+@keyframes resolve {
+  from { opacity: 0; filter: blur(2rem); }
+  to   { opacity: 1; filter: blur(0); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   The hero's load sequence
+   -------------------------------------------------------------------------- */
+
+/* The index rides in the attribute rather than an inline custom property, so
+   the markup carries no style of its own. */
+.hero [data-seq] { animation: rise .75s var(--ease) backwards; }
+.hero [data-seq="0"] { animation-delay: .15s; }
+.hero [data-seq="1"] { animation-delay: .3s; }
+.hero [data-seq="2"] { animation-delay: .42s; }
+.hero [data-seq="3"] { animation-delay: .54s; }
+.hero [data-seq="4"] { animation-delay: .66s; }
+
+/* The headline is the exception: it resolves rather than rises. */
+.hero h1[data-seq] {
+  animation-name: resolve;
+  animation-duration: 1s;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveals
+   The flag goes on <html> from script, so nothing is ever left hidden when
+   the script does not run.
+   -------------------------------------------------------------------------- */
+
+[data-anim="on"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(2.4rem);
+  transition: opacity var(--t-slow) var(--ease),
+              transform var(--t-slow) var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+[data-anim="on"] [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   Everything above goes. Colour and tint changes stay, because they carry
+   state — only travel and looping ambience are removed, and nothing is
+   allowed to end on a frame that hides content.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  [data-anim="on"] [data-reveal] { opacity: 1; transform: none; }
+
+  .btn:hover { transform: none; }
+
+  /* Several hovers move something other than the element under the cursor,
+     and each has to be named or it escapes the contract: the blanket rule
+     above only zeroes the transform on the hovered element itself.
+
+     Audited by listing every `transform` under a `:hover` in the stylesheets
+     against this block: the button's, text link's and ledger's arrows, and
+     the slider's knob. The menu keeps its own
+     reduced-motion rule in menu.css. */
+  :is(.btn:hover .ico--arrow, a.more:hover .ico, .ledger a:hover .ico, .ba:hover .ba__knob) { transform: none; }
+  .ba:has(.ba__range:focus-visible) .ba__knob { transform: none; }
+}

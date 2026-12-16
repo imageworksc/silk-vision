@@ -14,6 +14,12 @@ built from the practice's own colours, type and photography.
 | [recommended.html](https://imageworksc.github.io/silk-vision/recommended.html) | island.html with the usability review applied: Book a consultation is the button in the bar, Contact is the last tab of the menu, the blue strip carries the phone, and the line under each row is 13px in a darker grey |
 | [polished.html](https://imageworksc.github.io/silk-vision/polished.html) | The client's menu, word for word (11-11, then the later 08-19 file for Eye Care and Cosmetics), in the style of recommended: blue strip with Pay Bill Online, Special Offers and the phone; centred tabs with About, Patients and Contact as plain links; Book Your Free Consultation as the button; Vision Correction as Keep Your Lens (LASIK, PRK, EVO ICL, LASIK FAQ) and Lens Replacement (RLE with the lenses we use hung under it as a compact indented list, and See all lens options); Eye Care with Entropion and Ectropion; a Cosmetics panel (Eyelid Surgery, More Treatments, Cosmetics Overview, Meet Our Cosmetic Specialist); footer prompt in each panel. Panel colours and dividers are kept from the 11-11 menu: group headings purple on a pale purple tint, Lenses We Use in blue with a grey divider, a light blue rule down the lens list, light blue row hover, `#ececec` dividers. Items with no page of their own yet are plain text that still lights up on hover |
 
+## Pages
+
+| Page | What it is |
+| --- | --- |
+| [cosmetic-oculoplastic/](https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/) | Cosmetic & Oculoplastic Services, the hub page, with the polished menu. Own CSS, JS and [README](cosmetic-oculoplastic/README.md) |
+
 ## Shared design
 
 | Token | Value | Used for |
