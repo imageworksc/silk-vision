@@ -175,7 +175,7 @@ body { margin: 0; }
 /* Pressed. Hover does not exist on a touch screen, so every link answers a
    finger: anything that lifts on hover seats back down, anything that only
    recolours dips instead. */
-:where(.site-footer a, .more, .ledger a, .concern a, .consult-phone):active {
+:where(.site-footer a, .more, .group a, .concern a, .consult-phone):active {
   opacity: .62;
 }
 

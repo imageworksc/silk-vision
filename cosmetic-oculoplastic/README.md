@@ -19,7 +19,8 @@ fonts/  images/  favicons
 This page's own components are at the end of `css/components.css` ("The
 cosmetic set"), in page order:
 
-- `.ledger`, every service in one ruled table of jump links,
+- `.groups`, the three service groups: a photograph, the name and a ruled list of
+  jump links,
 - `.eye`, the eye drawings. One eye in parts (the `eye-*` ids in the icon sheet
   of `index.html`), reused with a different area marked in plum,
 - `.procs`, the procedures beside or under their drawing,
@@ -45,6 +46,8 @@ This page has not been tested inside the live theme yet.
 - **Concern to treatment pairs**: assembled from the page's copy, to be confirmed
   by a physician.
 - **Meta description**: a draft made from the page's own copy.
-- **Photographs**: hero, eye close-up and consultation are stand-ins from the
-  other Silk Vision pages; confirm or replace, and move to Cloudinary.
+- **Photographs**: hero, the three service groups, eye close-up and consultation
+  are stand-ins from the other Silk Vision pages; confirm or replace, and move to
+  Cloudinary. The forehead one (`services/non-surgical.jpg`) is only 522px wide:
+  ask for the original.
 - **Go live**: remove the `noindex` meta tag.

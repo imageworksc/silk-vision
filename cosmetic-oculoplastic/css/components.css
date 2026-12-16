@@ -253,41 +253,50 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .btn--unlinked:hover .ico--arrow { transform: none; }
 
 /* --------------------------------------------------------------------------
-   Services ledger — one ruled row per group: its name on the left, its
-   treatments in two columns on the right. Every treatment is a jump link,
-   so the whole line is the target.
+   Service groups — photograph, name, and its treatments as a ruled list of
+   jump links, the whole line being the target. Three across from 60rem;
+   between phones and that, the photograph sits beside its list.
    -------------------------------------------------------------------------- */
 
-.ledger { border-block-end: 1px solid var(--hairline); }
-.ledger__row {
+.groups { display: grid; gap: var(--s-8); }
+.group {
   display: grid;
-  gap: var(--s-3) var(--s-8);
-  padding-block: var(--s-6);
-  border-block-start: 1px solid var(--hairline);
+  gap: var(--s-5);
+  align-content: start;
 }
-.ledger h3 { max-inline-size: 13em; }
-.ledger a {
+.group img {
+  inline-size: 100%;
+  block-size: auto;  /* or the height attribute wins over the ratio */
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+}
+.group h3 { text-wrap: balance; }
+.group li { border-block-start: 1px solid var(--hairline); }
+.group li:last-child { border-block-end: 1px solid var(--hairline); }
+.group a {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  min-block-size: 5.2rem;
+  min-block-size: 5.6rem;
   padding-block: var(--s-2);
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink-700);
   transition: color var(--t-fast) var(--ease);
 }
-.ledger a .ico { color: var(--plum-600); transition: transform var(--t-mid) var(--ease-spring); }
-.ledger a:hover { color: var(--plum-600); }
-.ledger a:hover .ico { transform: translateY(.4rem); }
-@media (min-width: 40rem) {
-  .ledger ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+.group a .ico { color: var(--plum-600); transition: transform var(--t-mid) var(--ease-spring); }
+.group a:hover { color: var(--plum-600); }
+.group a:hover .ico { transform: translateY(.4rem); }
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .group { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: var(--s-7); }
+  .group img { grid-row: 1 / -1; }
 }
 @media (min-width: 60rem) {
-  .ledger__row { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  /* The name sits on the first link's line. */
-  .ledger h3 { padding-block-start: var(--s-2); }
+  .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }
+  /* Shared rows, so the three lists start level however long a name runs. */
+  .group { grid-row: span 3; grid-template-rows: subgrid; }
 }
 
 /* --------------------------------------------------------------------------

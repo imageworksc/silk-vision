@@ -82,9 +82,9 @@
      above only zeroes the transform on the hovered element itself.
 
      Audited by listing every `transform` under a `:hover` in the stylesheets
-     against this block: the button's, text link's and ledger's arrows, and
+     against this block: the button's, text link's and group list's arrows, and
      the slider's knob. The menu keeps its own
      reduced-motion rule in menu.css. */
-  :is(.btn:hover .ico--arrow, a.more:hover .ico, .ledger a:hover .ico, .ba:hover .ba__knob) { transform: none; }
+  :is(.btn:hover .ico--arrow, a.more:hover .ico, .group a:hover .ico, .ba:hover .ba__knob) { transform: none; }
   .ba:has(.ba__range:focus-visible) .ba__knob { transform: none; }
 }
