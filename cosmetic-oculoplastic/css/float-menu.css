@@ -7,8 +7,8 @@
    treatment being read; without script it stays hidden and the list remains.
 
    One menu, three sizes, by the room beside the page's column:
-     under 90rem   a button in the corner with the current treatment's name
-     from 90rem    the three groups, icon and short name, in the left margin
+     under 84rem   a button in the corner with the current treatment's name
+     from 84rem    a strip of the three icons in the left margin
      from 120rem   the whole list, always open: the margin has room for it
    ========================================================================== */
 
@@ -53,7 +53,7 @@
 .float-menu__toggle:hover { color: var(--plum-600); }
 .float-menu__chevron { flex: none; rotate: 180deg; transition: transform var(--t-fast) var(--ease); }
 .float-menu__toggle[aria-expanded="true"] .float-menu__chevron { transform: rotate(180deg); }
-.float-menu__groups { display: none; }
+.float-menu__icons { display: none; }
 
 /* --------------------------------------------------------------------------
    The list — groups with their icon, treatments on a rule under each. The
@@ -94,7 +94,7 @@
   font-weight: 600;
   color: var(--heading);
 }
-.float-menu :is(.float-menu__group, .float-menu__groups) .ico {
+.float-menu :is(.float-menu__group, .float-menu__icons) .ico {
   flex: none;
   inline-size: 3.2rem;
   block-size: 3.2rem;
@@ -116,30 +116,22 @@
 }
 
 /* --------------------------------------------------------------------------
-   In the margin — the three groups by name; the list opens beside them
+   In the margin — the strip of icons; the list opens beside it
    -------------------------------------------------------------------------- */
 
-@media (min-width: 90rem) {
+@media (min-width: 84rem) {
   .float-menu {
     inset-block: 50% auto;
-    inset-inline-start: 1.2rem;
+    inset-inline-start: var(--s-4);
     translate: 0 calc(-50% + 4rem);  /* centred in what the header leaves */
   }
-  .float-menu__toggle { flex-direction: column; gap: var(--s-3); padding: var(--s-4) 0.8rem var(--s-3); }
-  .float-menu__groups { display: grid; gap: var(--s-4); }
-  .float-menu__groups > span {
-    display: grid;
-    justify-items: center;
-    gap: var(--s-1);
-    max-inline-size: 9.2rem;  /* the margin is 14rem at its narrowest: Non-Surgical takes two lines */
-    text-align: center;
-    color: var(--heading);
-    transition: color var(--t-fast) var(--ease);
-  }
-  .float-menu__groups > span:is([data-current], :hover) { color: var(--plum-600); }
+  .float-menu__toggle { flex-direction: column; gap: var(--s-4); padding: var(--s-4) var(--s-3); }
+  .float-menu__icons { display: grid; gap: var(--s-4); color: var(--heading); }
+  .float-menu__icons .ico { transition: color var(--t-fast) var(--ease); }
+  .float-menu__icons .ico[data-current] { color: var(--plum-600); }
   .float-menu__chevron { rotate: -90deg; }
 
-  /* The current treatment is still in the button's name, for screen readers. */
+  /* The name is still the button's, for screen readers. */
   .float-menu__label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
 
   .float-menu .float-menu__list {
