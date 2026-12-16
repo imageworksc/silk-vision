@@ -255,16 +255,14 @@ a.more:hover .ico { transform: translateX(.48rem); }
 /* --------------------------------------------------------------------------
    Service groups — one card each: its name and the treatments in it. The
    link is the name; its ::after covers the card, so all of it is the target
-   while a screen reader hears only the name. Stacked at every width; from 60rem
-   the name sits left and its treatments right.
+   while a screen reader hears only the name. Stacked at every width.
    -------------------------------------------------------------------------- */
 
-.groups { display: grid; gap: var(--s-5); }
+.groups { display: grid; gap: var(--s-4); }
 .group {
   position: relative;
   display: grid;
-  gap: var(--s-5);
-  align-content: start;
+  gap: var(--s-2);
   padding: var(--s-6);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
@@ -275,19 +273,12 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .group h3 { text-wrap: balance; }
 .group a { color: inherit; transition: color var(--t-fast) var(--ease); }
 .group a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-.group ul { display: grid; gap: var(--s-3); align-content: start; }
-.group li { color: var(--text-soft); line-height: 1.45; }
+#sv-main .group p { max-width: none; color: var(--text-soft); }
 .group:hover { border-color: var(--plum-600); box-shadow: var(--shadow-md); }
 .group:hover a { color: var(--plum-600); }
 /* The ring goes round the card, not the words. */
 .group a:focus-visible { outline: 0; }
 .group:has(a:focus-visible) { outline: 3px solid var(--plum-500); outline-offset: 3px; }
-@media (min-width: 40rem) {
-  .group ul { grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
-}
-@media (min-width: 60rem) {
-  .group { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: center; padding: var(--s-6) var(--s-7); }
-}
 
 /* --------------------------------------------------------------------------
    The eye drawings — line work in the brand blue; plum is only ever the
