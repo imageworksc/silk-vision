@@ -19,7 +19,8 @@ fonts/  images/  favicons
 This page's own components are at the end of `css/components.css` ("The
 cosmetic set"), in page order:
 
-- `.groups`, the three service groups as cards, each one a link to its section,
+- `.topics`, ruled rows of a name over its jump links: the services list and the
+  concerns list,
 - `.eye`, the eye drawings. One eye in parts (the `eye-*` ids in the icon sheet
   of `index.html`), reused with a different area marked in plum,
 - `.procs`, the procedures beside or under their drawing,

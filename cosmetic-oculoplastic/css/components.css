@@ -253,32 +253,31 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .btn--unlinked:hover .ico--arrow { transform: none; }
 
 /* --------------------------------------------------------------------------
-   Service groups — one card each: its name and the treatments in it. The
-   link is the name; its ::after covers the card, so all of it is the target
-   while a screen reader hears only the name. Stacked, and beside the section title from 60rem.
+   Topics — ruled rows: a name, and under it the treatments it leads to, each
+   a jump link. The services list and the concerns list are both this.
    -------------------------------------------------------------------------- */
 
-.groups { display: grid; gap: var(--s-3); }
-.group {
-  position: relative;
+.topics { border-block-start: 1px solid var(--hairline); }
+.topic {
   display: grid;
   gap: var(--s-1);
-  padding: var(--s-4) var(--s-5) var(--s-4) var(--s-6);
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-lg);
-  background: var(--white);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease);
+  padding-block: var(--s-4);
+  border-block-end: 1px solid var(--hairline);
 }
-.group h3 { font-size: clamp(1.8rem, .25vw + 1.7rem, 2rem); text-wrap: balance; }  /* 18 → 20 */
-.group a { color: inherit; transition: color var(--t-fast) var(--ease); }
-.group a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
-#sv-main .group p { max-width: none; font-size: var(--t-sm); line-height: 1.45; color: var(--text-soft); }
-.group:hover { border-color: var(--plum-600); box-shadow: var(--shadow-md); }
-.group:hover a { color: var(--plum-600); }
-/* The ring goes round the card, not the words. */
-.group a:focus-visible { outline: 0; }
-.group:has(a:focus-visible) { outline: 3px solid var(--plum-500); outline-offset: 3px; }
+.topic h3 { font-size: var(--t-lead); letter-spacing: -.015em; transition: color var(--t-fast) var(--ease); }
+.topic:is(:hover, :focus-within) h3 { color: var(--plum-600); }
+/* Links, not a sentence: the reading measure does not apply. */
+#sv-main .topic p { display: flex; flex-wrap: wrap; column-gap: var(--s-5); max-width: none; }
+.topic a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--tap);
+  text-decoration: underline;
+  text-decoration-color: var(--grey-300);
+  text-underline-offset: 4px;
+  transition: color var(--t-fast) var(--ease);
+}
+.topic a:hover { color: var(--plum-600); text-decoration-color: currentColor; }
 
 /* --------------------------------------------------------------------------
    The eye drawings — line work in the brand blue; plum is only ever the
@@ -493,34 +492,13 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .zone { transition: opacity var(--t-mid) var(--ease); }
 /* These trace parts already drawn in blue, so they wait for their row. */
 :is(.zone--brow, .zone--lid, .zone--rim) { opacity: 0; }
-.finder:has(.concern:is(:hover, :focus-within)) .zone { opacity: 0; }
+.finder:has(.topic:is(:hover, :focus-within)) .zone { opacity: 0; }
 .finder:has([data-zone="hood"]:is(:hover, :focus-within)) .zone--hood,
 .finder:has([data-zone="bag"]:is(:hover, :focus-within)) .zone--bag,
 .finder:has([data-zone="tired"]:is(:hover, :focus-within)) :is(.zone--hood, .zone--bag),
 .finder:has([data-zone="droop"]:is(:hover, :focus-within)) :is(.zone--brow, .zone--lid),
 .finder:has([data-zone="lines"]:is(:hover, :focus-within)) .zone--lines,
 .finder:has([data-zone="lids"]:is(:hover, :focus-within)) :is(.zone--lid, .zone--rim) { opacity: 1; }
-
-.concerns { border-block-start: 1px solid var(--hairline); }
-.concern {
-  display: grid;
-  gap: var(--s-1);
-  padding-block: var(--s-4);
-  border-block-end: 1px solid var(--hairline);
-}
-.concern h3 { font-size: var(--t-lead); letter-spacing: -.015em; transition: color var(--t-fast) var(--ease); }
-.concern:is(:hover, :focus-within) h3 { color: var(--plum-600); }
-.concern p { display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
-.concern a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--tap);
-  text-decoration: underline;
-  text-decoration-color: var(--grey-300);
-  text-underline-offset: 4px;
-  transition: color var(--t-fast) var(--ease);
-}
-.concern a:hover { color: var(--plum-600); text-decoration-color: currentColor; }
 
 @media (min-width: 60rem) {
   .finder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-10); }

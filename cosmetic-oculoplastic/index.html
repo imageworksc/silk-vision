@@ -72,17 +72,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=10">
-<link rel="stylesheet" href="css/tokens.css?v=10">
-<link rel="stylesheet" href="css/base.css?v=10">
-<link rel="stylesheet" href="css/menu.css?v=10">
-<link rel="stylesheet" href="css/components.css?v=10">
-<link rel="stylesheet" href="css/sections.css?v=10">
-<link rel="stylesheet" href="css/type.css?v=10">
-<link rel="stylesheet" href="css/motion.css?v=10">
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/tokens.css?v=11">
+<link rel="stylesheet" href="css/base.css?v=11">
+<link rel="stylesheet" href="css/menu.css?v=11">
+<link rel="stylesheet" href="css/components.css?v=11">
+<link rel="stylesheet" href="css/sections.css?v=11">
+<link rel="stylesheet" href="css/type.css?v=11">
+<link rel="stylesheet" href="css/motion.css?v=11">
 
-<script src="js/main.js?v=10" defer></script>
-<script src="js/menu.js?v=10" defer></script>
+<script src="js/main.js?v=11" defer></script>
+<script src="js/menu.js?v=11" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -357,29 +357,28 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES — the title beside the whole list: one card per group,
-       the whole card jumping to its section further down. Each treatment is held together
-       with &nbsp; so a line only breaks after a comma ================== -->
+  <!-- ===== SERVICES — the whole list before any detail, in the same ruled
+       rows as the concerns: each treatment jumps to its own entry ======= -->
   <section class="band" id="services" aria-labelledby="services-title">
-    <div class="wrap split split--middle">
+    <div class="wrap stack stack--loose">
       <div class="stack head" data-reveal>
         <h2 id="services-title">Explore Our Cosmetic &amp; Oculoplastic Services</h2>
         <p class="lead lead--wide">From refreshing your appearance to correcting eyelid conditions that affect your vision and comfort, our treatments are tailored to your individual needs.</p>
       </div>
-      <div class="groups" data-reveal>
-        <div class="group">
-          <h3><a href="#cosmetic">Cosmetic Eyelid Surgery &amp; Brow Lifts</a></h3>
-          <p>Upper&nbsp;Eyelid&nbsp;Lift, Lower&nbsp;Eyelid&nbsp;Lift, Brow&nbsp;Lift</p>
-        </div>
-        <div class="group">
-          <h3><a href="#functional">Functional &amp; Reconstructive Procedures</a></h3>
-          <p>Droopy&nbsp;Eyelid&nbsp;Repair&nbsp;(Ptosis), Entropion, Ectropion, Eyelid&nbsp;Lesions&nbsp;&amp;&nbsp;Growths</p>
-        </div>
-        <div class="group">
-          <h3><a href="#non-surgical">Non-Surgical Cosmetic Treatments</a></h3>
-          <p>Botox&nbsp;&amp;&nbsp;Dermal&nbsp;Fillers</p>
-        </div>
-      </div>
+      <ul class="topics full" data-reveal>
+        <li class="topic">
+          <h3>Cosmetic Eyelid Surgery &amp; Brow Lifts</h3>
+          <p><a href="#upper-eyelid-lift">Upper Eyelid Lift</a> <a href="#lower-eyelid-lift">Lower Eyelid Lift</a> <a href="#brow-lift">Brow Lift</a></p>
+        </li>
+        <li class="topic">
+          <h3>Functional &amp; Reconstructive Procedures</h3>
+          <p><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a> <a href="#entropion">Entropion</a> <a href="#ectropion">Ectropion</a> <a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></p>
+        </li>
+        <li class="topic">
+          <h3>Non-Surgical Cosmetic Treatments</h3>
+          <p><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -584,28 +583,28 @@
         </svg>
       </div>
       <div class="stack stack--loose" data-reveal>
-        <ul class="concerns full">
-          <li class="concern" data-zone="hood">
+        <ul class="topics full">
+          <li class="topic" data-zone="hood">
             <h3>Heavy or hooded upper eyelids</h3>
             <p><a href="#upper-eyelid-lift">Upper Eyelid Lift</a> <a href="#ziplyft">Ziplyft™</a></p>
           </li>
-          <li class="concern" data-zone="bag">
+          <li class="topic" data-zone="bag">
             <h3>Under-eye bags and puffiness</h3>
             <p><a href="#lower-eyelid-lift">Lower Eyelid Lift</a></p>
           </li>
-          <li class="concern" data-zone="tired">
+          <li class="topic" data-zone="tired">
             <h3>Tired or aging-looking eyes</h3>
             <p><a href="#upper-eyelid-lift">Upper Eyelid Lift</a> <a href="#lower-eyelid-lift">Lower Eyelid Lift</a></p>
           </li>
-          <li class="concern" data-zone="droop">
+          <li class="topic" data-zone="droop">
             <h3>Drooping eyelids or eyebrows</h3>
             <p><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a> <a href="#brow-lift">Brow Lift</a></p>
           </li>
-          <li class="concern" data-zone="lines">
+          <li class="topic" data-zone="lines">
             <h3>Facial lines and wrinkles</h3>
             <p><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></p>
           </li>
-          <li class="concern" data-zone="lids">
+          <li class="topic" data-zone="lids">
             <h3>Eyelid irritation or obstructed vision</h3>
             <p><a href="#entropion">Entropion</a> <a href="#ectropion">Ectropion</a> <a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></p>
           </li>
