@@ -542,8 +542,8 @@ a.more:hover .ico { transform: translateX(.48rem); }
 }
 
 /* --------------------------------------------------------------------------
-   The goal line — the sentence the introduction exists for, at title size
-   in two lines: the first in the soft colour, the second in the heading's.
+   The goal line — the sentence the introduction exists for, a step
+   under the title, in two lines: the first in the soft colour, the second in the heading's.
    -------------------------------------------------------------------------- */
 
 #sv-main .goal {
@@ -551,7 +551,7 @@ a.more:hover .ico { transform: translateX(.48rem); }
   padding-block-start: var(--s-7);
   border-block-start: 1px solid var(--hairline);
   font-family: var(--font);
-  font-size: clamp(2.4rem, 2.1vw + 1.3rem, 4rem);
+  font-size: clamp(2.1rem, 1.2vw + 1.5rem, 3rem);  /* 21 → 30 */
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: var(--ls-tight);
