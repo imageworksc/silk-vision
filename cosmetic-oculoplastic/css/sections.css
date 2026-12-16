@@ -55,9 +55,6 @@
 .head { gap: var(--s-4); }
 .head .lead { max-width: 52ch; }
 
-/* A subtitle under a section title, on navy: the band's pale blue. */
-.band--deep .subhead { color: var(--pale-200); }
-
 /* Running copy in a column: paragraphs spaced, the first one a step up. */
 .prose { display: grid; gap: var(--s-4); }
 .prose p { color: var(--text-soft); }
@@ -70,10 +67,6 @@
    -------------------------------------------------------------------------- */
 
 @media (min-width: 60rem) {
-  /* The copy a little wider, so the two calls share a line. */
-  .split--copy-wide { grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr); }
-  .split--copy-wide .btn { padding-inline: var(--s-6); }
-
   .faq-split { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   .faq-head { position: sticky; inset-block-start: calc(var(--s-11) + var(--s-2)); }
 }

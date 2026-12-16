@@ -20,10 +20,9 @@ const setupFloatMenu = () => {
   const groups = [...menu.querySelectorAll('.float-menu__group')];
   const links = new Map([...menu.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
 
-  // Every place the menu links to, plus the parts that have no link of their
-  // own and say in data-menu which one speaks for them (Ziplyft).
+  // Every place the menu links to, in page order.
   const places = [...document.querySelectorAll('#sv-main [id]')]
-    .map((el) => ({ el, link: links.get(el.dataset.menu || el.id) }))
+    .map((el) => ({ el, link: links.get(el.id) }))
     .filter(({ link }) => link);
 
   let current = null;

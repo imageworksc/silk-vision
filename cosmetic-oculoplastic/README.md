@@ -1,7 +1,8 @@
 # Silk Vision — Cosmetic & Oculoplastic Services (staging)
 
 The hub page for cosmetic and oculoplastic care. The copy is the approved draft
-of December 15, 2026, word for word and in the same order; the design is new,
+of December 15, 2026, in the same order and word for word, less one procedure
+the client asked to take out on December 16; the design is new,
 on the shared Silk Vision system (tokens, type, header, footer and call bar as
 on the Entropion and Ectropion pages).
 
@@ -26,7 +27,6 @@ cosmetic set"), in page order:
 - `.eye`, the eye drawings. One eye in parts (the `eye-*` ids in the icon sheet
   of `index.html`), reused with a different area marked in plum,
 - `.procs`, the procedures beside or under their drawing,
-- `.ba`, the before/after slider from the Ziplyft page, and `.facts` under it,
 - `.finder`, the concerns list. Each concern links to the treatments on the page
   that answer it, and pointing at one lights its area on the drawing. CSS only,
 - `.goal`, `.physician`, `.photo-slot`, `.consult-phone`.
@@ -65,4 +65,5 @@ This page has not been tested inside the live theme yet.
 - **Meta description**: a draft made from the page's own copy.
 - **Photographs**: hero, eye close-up and consultation are stand-ins from the
   other Silk Vision pages; confirm or replace, and move to Cloudinary.
+- **Share image**: `og:image`, for when the page is shared.
 - **Go live**: remove the `noindex` meta tag.

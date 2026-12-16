@@ -177,26 +177,7 @@ const setupAccordions = () => {
   });
 };
 
-/* --------------------------------------------------------------------------
-   5 · Before / after
-   The range input is the control; this writes its value where the clip and
-   the handle read it, and says it in words for a screen reader.
-   -------------------------------------------------------------------------- */
-const setupBeforeAfter = () => {
-  document.querySelectorAll('.ba').forEach((stage) => {
-    const range = stage.querySelector('.ba__range');
-    if (!range) return;
-    const paint = () => {
-      stage.style.setProperty('--pos', `${range.value}%`);
-      range.setAttribute('aria-valuetext', `${Math.round(100 - range.value)}% of the after photograph showing`);
-    };
-    range.addEventListener('input', paint);
-    paint();
-  });
-};
-
 setupScroll();
 setupReveals();
 setupStickyCta();
 setupAccordions();
-setupBeforeAfter();

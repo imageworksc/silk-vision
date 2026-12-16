@@ -51,7 +51,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Inter — body text on the Ziplyft page. One variable file, latin subset,
+   Inter — body text. One variable file, latin subset,
    covering 400–700. Served from this repo rather than Google, for the same
    reason Poppins is embedded: no third-party request on a patient's page.
    SIL OFL 1.1, notice in fonts/INTER-OFL.txt.
