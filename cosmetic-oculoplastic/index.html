@@ -72,17 +72,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=3">
-<link rel="stylesheet" href="css/tokens.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/menu.css?v=3">
-<link rel="stylesheet" href="css/components.css?v=3">
-<link rel="stylesheet" href="css/sections.css?v=3">
-<link rel="stylesheet" href="css/type.css?v=3">
-<link rel="stylesheet" href="css/motion.css?v=3">
+<link rel="stylesheet" href="css/fonts.css?v=4">
+<link rel="stylesheet" href="css/tokens.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/menu.css?v=4">
+<link rel="stylesheet" href="css/components.css?v=4">
+<link rel="stylesheet" href="css/sections.css?v=4">
+<link rel="stylesheet" href="css/type.css?v=4">
+<link rel="stylesheet" href="css/motion.css?v=4">
 
-<script src="js/main.js?v=3" defer></script>
-<script src="js/menu.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
+<script src="js/menu.js?v=4" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -357,8 +357,8 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES — the whole list before any detail: one column per group,
-       every item jumps to its own entry further down ===================== -->
+  <!-- ===== SERVICES — the whole list before any detail: one card per group,
+       the whole card jumping to its section further down ================= -->
   <section class="band" id="services" aria-labelledby="services-title">
     <div class="wrap stack stack--loose">
       <div class="stack head" data-reveal>
@@ -367,30 +367,27 @@
       </div>
       <div class="groups full" data-reveal>
         <div class="group">
-          <img src="images/services/cosmetic.jpg" width="1000" height="666" loading="lazy" alt="">
-          <h3>Cosmetic Eyelid Surgery &amp; Brow Lifts</h3>
+          <h3><a href="#cosmetic">Cosmetic Eyelid Surgery &amp; Brow Lifts</a></h3>
           <ul>
-            <li><a href="#upper-eyelid-lift">Upper Eyelid Lift<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#lower-eyelid-lift">Lower Eyelid Lift<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#brow-lift">Brow Lift<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#ziplyft">Ziplyft™<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+            <li>Upper Eyelid Lift</li>
+            <li>Lower Eyelid Lift</li>
+            <li>Brow Lift</li>
+            <li>Ziplyft™</li>
           </ul>
         </div>
         <div class="group">
-          <img src="images/services/functional.jpg" width="1000" height="666" loading="lazy" alt="">
-          <h3>Functional &amp; Reconstructive Procedures</h3>
+          <h3><a href="#functional">Functional &amp; Reconstructive Procedures</a></h3>
           <ul>
-            <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#entropion">Entropion<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#ectropion">Ectropion<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
-            <li><a href="#eyelid-lesions">Eyelid Lesions &amp; Growths<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+            <li>Droopy Eyelid Repair (Ptosis)</li>
+            <li>Entropion</li>
+            <li>Ectropion</li>
+            <li>Eyelid Lesions &amp; Growths</li>
           </ul>
         </div>
         <div class="group">
-          <img src="images/services/non-surgical.jpg" width="522" height="348" loading="lazy" alt="">
-          <h3>Non-Surgical Cosmetic Treatments</h3>
+          <h3><a href="#non-surgical">Non-Surgical Cosmetic Treatments</a></h3>
           <ul>
-            <li><a href="#botox-fillers">Botox &amp; Dermal Fillers<svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+            <li>Botox &amp; Dermal Fillers</li>
           </ul>
         </div>
       </div>

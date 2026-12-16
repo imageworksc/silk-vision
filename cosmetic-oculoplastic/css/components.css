@@ -253,50 +253,38 @@ a.more:hover .ico { transform: translateX(.48rem); }
 .btn--unlinked:hover .ico--arrow { transform: none; }
 
 /* --------------------------------------------------------------------------
-   Service groups — photograph, name, and its treatments as a ruled list of
-   jump links, the whole line being the target. Three across from 60rem;
-   between phones and that, the photograph sits beside its list.
+   Service groups — one card each: its name and the treatments in it. The
+   link is the name; its ::after covers the card, so all of it is the target
+   while a screen reader hears only the name. Three across from 60rem.
    -------------------------------------------------------------------------- */
 
-.groups { display: grid; gap: var(--s-8); }
+.groups { display: grid; gap: var(--s-5); }
 .group {
+  position: relative;
   display: grid;
   gap: var(--s-5);
   align-content: start;
-}
-.group img {
-  inline-size: 100%;
-  block-size: auto;  /* or the height attribute wins over the ratio */
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  padding: var(--s-6);
+  border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease);
 }
-.group h3 { text-wrap: balance; }
-.group li { border-block-start: 1px solid var(--hairline); }
-.group li:last-child { border-block-end: 1px solid var(--hairline); }
-.group a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  min-block-size: 5.6rem;
-  padding-block: var(--s-2);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink-700);
-  transition: color var(--t-fast) var(--ease);
-}
-.group a .ico { color: var(--plum-600); transition: transform var(--t-mid) var(--ease-spring); }
-.group a:hover { color: var(--plum-600); }
-.group a:hover .ico { transform: translateY(.4rem); }
-@media (min-width: 40rem) and (max-width: 59.99rem) {
-  .group { grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: var(--s-7); }
-  .group img { grid-row: 1 / -1; }
-}
+.group h3 { font-size: clamp(2rem, .4vw + 1.72rem, 2.3rem); text-wrap: balance; }  /* 20 → 23: two lines inside a card */
+.group a { color: inherit; transition: color var(--t-fast) var(--ease); }
+.group a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.group ul { display: grid; gap: var(--s-3); align-content: start; }
+.group li { color: var(--text-soft); line-height: 1.45; }
+.group:hover { border-color: var(--plum-600); box-shadow: var(--shadow-md); }
+.group:hover a { color: var(--plum-600); }
+/* The ring goes round the card, not the words. */
+.group a:focus-visible { outline: 0; }
+.group:has(a:focus-visible) { outline: 3px solid var(--plum-500); outline-offset: 3px; }
 @media (min-width: 60rem) {
-  .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }
+  .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* Shared rows, so the three lists start level however long a name runs. */
-  .group { grid-row: span 3; grid-template-rows: subgrid; }
+  .group { grid-row: span 2; grid-template-rows: subgrid; }
 }
 
 /* --------------------------------------------------------------------------
