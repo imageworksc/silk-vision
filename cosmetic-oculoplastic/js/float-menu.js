@@ -1,7 +1,8 @@
 /* ==========================================================================
    Floating menu — version 2 of the services
    Shows the menu once the services list has scrolled away, marks the
-   treatment being read, and opens and closes the list.
+   treatment being read, and opens and closes the list. A jump to a treatment
+   also runs a marker behind its title, so the reader sees which one it is.
    ========================================================================== */
 
 'use strict';
@@ -80,4 +81,51 @@ const setupFloatMenu = () => {
   update();
 };
 
+/* --------------------------------------------------------------------------
+   The marker on the title jumped to
+   -------------------------------------------------------------------------- */
+
+const setupFoundMark = () => {
+  const SETTLE_MS = 150;  // no scroll for this long: the page has arrived
+  const HOLD_MS = 1300;   // the marker's sweep in, and about a second to be seen
+  let pending = null;
+  let timer = 0;
+
+  // The marker follows the words, line by line, so it needs an inline box.
+  const textOf = (title) => {
+    let text = title.querySelector('.found');
+    if (!text) {
+      text = document.createElement('span');
+      text.className = 'found';
+      text.append(...title.childNodes);
+      title.append(text);
+    }
+    return text;
+  };
+
+  const arrive = () => {
+    const text = pending;
+    pending = null;
+    text.dataset.on = '';
+    setTimeout(() => delete text.dataset.on, HOLD_MS);
+  };
+  const wait = () => {
+    if (!pending) return;
+    clearTimeout(timer);
+    timer = setTimeout(arrive, SETTLE_MS);
+  };
+
+  // The links of the services list and of the menu: they share their places.
+  document.querySelectorAll('#services .topics a[href^="#"], .float-menu a').forEach((link) => {
+    const title = document.getElementById(link.hash.slice(1))?.querySelector('h2, h3');
+    if (!title) return;
+    link.addEventListener('click', () => {
+      pending = textOf(title);
+      wait();
+    });
+  });
+  window.addEventListener('scroll', wait, { passive: true });
+};
+
 setupFloatMenu();
+setupFoundMark();

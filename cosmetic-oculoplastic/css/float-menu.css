@@ -116,6 +116,19 @@
 }
 
 /* --------------------------------------------------------------------------
+   The marker — runs behind the title jumped to, holds about a second and
+   leaves by the other end. The same mark as strong.hl, drawn and taken away.
+   -------------------------------------------------------------------------- */
+
+.found {
+  background: linear-gradient(var(--hl-mark), var(--hl-mark)) 100% 88% / 0 .5em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .45s var(--ease-soft);
+}
+.found[data-on] { background-position: 0 88%; background-size: 100% .5em; }
+
+/* --------------------------------------------------------------------------
    In the margin — the strip of icons; the list opens beside it
    -------------------------------------------------------------------------- */
 
