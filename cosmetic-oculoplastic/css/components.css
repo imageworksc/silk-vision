@@ -293,9 +293,9 @@ a.more:hover .ico { transform: translateX(.48rem); }
    on the right. Phones: the list goes under the name. */
 .topic--list { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2) var(--s-4); padding-block: var(--s-5); }
 .topic--list .ico {
-  inline-size: 4rem;
-  block-size: 4rem;
-  stroke-width: 1.4;
+  inline-size: 4.8rem;
+  block-size: 4.8rem;
+  stroke-width: 2.4;  /* on a 48 grid: the weight of the other icons */
   color: var(--blue-500);
   transition: color var(--t-fast) var(--ease);
 }
@@ -315,7 +315,7 @@ a.more:hover .ico { transform: translateX(.48rem); }
   .topic--list { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-5); align-items: start; }
   /* The name and the icon centre on the first treatment's line; every name
      takes two lines, clear of the list. */
-  .topic--list .ico { margin-block: calc((var(--tap) - 4rem) / 2); }
+  .topic--list .ico { margin-block: calc((var(--tap) - 4.8rem) / 2); }
   .topic--list h3 { display: grid; align-self: start; align-content: center; min-block-size: var(--tap); max-inline-size: 14.5em; }
   .topic--list ul { grid-column: 3; }
 }

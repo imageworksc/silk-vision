@@ -72,17 +72,17 @@
 <link rel="preload" as="image" fetchpriority="high" href="images/hero-1800.jpg">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="css/fonts.css?v=15">
-<link rel="stylesheet" href="css/tokens.css?v=15">
-<link rel="stylesheet" href="css/base.css?v=15">
-<link rel="stylesheet" href="css/menu.css?v=15">
-<link rel="stylesheet" href="css/components.css?v=15">
-<link rel="stylesheet" href="css/sections.css?v=15">
-<link rel="stylesheet" href="css/type.css?v=15">
-<link rel="stylesheet" href="css/motion.css?v=15">
+<link rel="stylesheet" href="css/fonts.css?v=16">
+<link rel="stylesheet" href="css/tokens.css?v=16">
+<link rel="stylesheet" href="css/base.css?v=16">
+<link rel="stylesheet" href="css/menu.css?v=16">
+<link rel="stylesheet" href="css/components.css?v=16">
+<link rel="stylesheet" href="css/sections.css?v=16">
+<link rel="stylesheet" href="css/type.css?v=16">
+<link rel="stylesheet" href="css/motion.css?v=16">
 
-<script src="js/main.js?v=15" defer></script>
-<script src="js/menu.js?v=15" defer></script>
+<script src="js/main.js?v=16" defer></script>
+<script src="js/menu.js?v=16" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -104,9 +104,11 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.8 3.4h3.1l1.5 3.9-2 1.4a12.3 12.3 0 006 6l1.4-2 3.9 1.5v3.1a2 2 0 01-2.2 2A17.6 17.6 0 013.3 5.6a2 2 0 012-2.2z"/></symbol>
   <symbol id="i-drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
-  <symbol id="i-lift" viewBox="0 0 24 24"><path d="M2.5 15C5 11.5 8.2 9.8 12 9.8S19 11.5 21.5 15C19 18.3 15.8 19.9 12 19.9S5 18.3 2.5 15Z"/><circle cx="12" cy="14.8" r="2.5"/><path d="M4 8.2C6.5 5.3 9.5 4 12.8 4C15.7 4 18.1 4.9 20 6.7"/></symbol>
-  <symbol id="i-repair" viewBox="0 0 24 24"><path d="M2.5 15.8C5 12.5 8.2 10.8 12 10.8S19 12.5 21.5 15.8C19 19 15.8 20.5 12 20.5S5 19 2.5 15.8Z"/><circle cx="12" cy="15.6" r="2.4"/><path d="M12 2.5v5M9.5 5h5"/></symbol>
-  <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M18 2l4 4M17 7l3-3M14 4l6 6M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5M9 11l4 4M5 19l-3 3"/></symbol>
+  <!-- The three service groups, on a 48 grid: a brow lifted, an eye being
+       restored, a syringe with the shine of a cosmetic result. -->
+  <symbol id="i-lift" viewBox="0 0 48 48"><path d="M5 32C11 24.5 17 21 24 21S37 24.5 43 32C37 39.5 31 43 24 43S11 39.5 5 32Z"/><circle cx="24" cy="32" r="5.5"/><path d="M6 18C11 13.5 17 11.5 24 11.5S37 13.5 42 18M24 11.5V2.5M20 6.5L24 2.5L28 6.5"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 48 48"><path d="M11.5 24C15.2 19.2 19.3 17 24 17S32.8 19.2 36.5 24C32.8 28.8 28.7 31 24 31S15.2 28.8 11.5 24Z"/><circle cx="24" cy="24" r="3.2"/><path d="M42 24A18 18 0 0 1 10.5 36.5M6 24A18 18 0 0 1 37.5 11.5M37.5 4.5V11.5H30.5M10.5 43.5V36.5H17.5"/></symbol>
+  <symbol id="i-syringe" viewBox="0 0 48 48"><path d="M36 5L43 12M34 14L39.5 8.5M28 8L40 20M37 17L18.4 35.6C16.4 37.6 13.4 37.6 11.6 35.6C9.6 33.6 9.6 30.8 11.6 28.8L30 10M18 22L25 29M11.5 36L5 43"/><path d="M11 4C11.8 8.8 13.2 10.2 18 11C13.2 11.8 11.8 13.2 11 18C10.2 13.2 8.8 11.8 4 11C8.8 10.2 10.2 8.8 11 4ZM37 30C37.6 33.4 38.6 34.4 42 35C38.6 35.6 37.6 36.6 37 40C36.4 36.6 35.4 35.6 32 35C35.4 34.4 36.4 33.4 37 30Z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.4 2.8v5.4c0 4.6-3 8-7.4 9.8-4.4-1.8-7.4-5.2-7.4-9.8V5.8z"/><path d="M8.6 11.8l2.4 2.4 4.4-4.6"/></symbol>
 
   <!-- The eye drawings. One right eye on a 240-unit grid, in parts, so every
@@ -380,7 +382,7 @@
           </ul>
         </li>
         <li class="topic topic--list">
-          <svg class="ico" aria-hidden="true"><use href="#i-repair"/></svg>
+          <svg class="ico" aria-hidden="true"><use href="#i-restore"/></svg>
           <h3>Functional &amp; Reconstructive Procedures</h3>
           <ul>
             <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></li>
