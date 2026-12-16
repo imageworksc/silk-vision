@@ -320,6 +320,9 @@ strong.hl {
 
 @media (min-width: 120rem) {
   html { font-size: max(62.5%, 100vw / 192); }
+  /* The 44px target grows with the rest, or rows tighten and the icons
+     centred on them drift off their line. At 1920 it is still 44. */
+  :root { --tap: 4.4rem; }
   .hero { background-image: url('../images/hero-3000.jpg'); }
 }
 /* 4K and 5K at 100% scaling: the hero is over 3000px wide. */
@@ -332,9 +335,9 @@ strong.hl {
    --------------------------------------------------------------------------
    The same cap the section titles take above, applied to every paragraph
    in #sv-main from one place. The 62ch measure still wins where it is the
-   narrower. Exempt: the goal line,
-   which is display type; the insurance line, whose rule runs the full
-   width; rows of links; and the reading column, which is its own measure.
+   narrower. Exempt: the goal line, which is display type; the insurance
+   line, whose rule runs the full width; rows of links; and the reading
+   column, which is its own measure.
    -------------------------------------------------------------------------- */
 
 :root { --text-max: calc((min(100vw, var(--shell)) - var(--gutter) * 2) * .6); }

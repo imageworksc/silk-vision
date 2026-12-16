@@ -259,6 +259,7 @@ a.more:hover .ico { transform: translateX(.48rem); }
    -------------------------------------------------------------------------- */
 
 .wrap--read { max-width: calc(84rem + 2 * var(--gutter)); }
+
 /* The column is the measure: the copy fills it, the titles too. */
 #sv-main .wrap--read :is(h2, p, .head, .prose) { max-width: none; }
 
@@ -316,7 +317,13 @@ a.more:hover .ico { transform: translateX(.48rem); }
   /* The name and the icon centre on the first treatment's line; every name
      takes two lines, clear of the list. */
   .topic--list .ico { margin-block: calc((var(--tap) - 4.8rem) / 2); }
-  .topic--list h3 { display: grid; align-self: start; align-content: center; min-block-size: var(--tap); max-inline-size: 14.5em; }
+  .topic--list h3 {
+    display: grid;
+    align-self: start;
+    align-content: center;
+    min-block-size: var(--tap);
+    max-inline-size: 14.5em;
+  }
   .topic--list ul { grid-column: 3; }
 }
 
@@ -521,9 +528,9 @@ a.more:hover .ico { transform: translateX(.48rem); }
 
 /* --------------------------------------------------------------------------
    Concerns — the visitor's words on the right, one eye on the left that
-   answers them. At rest the skin areas and the lines show; pointing at a concern, or
-   tabbing into its links, leaves only its own. No script: :has() reads the
-   row's data-zone. A browser without :has() keeps the rest state.
+   answers them. At rest the skin areas and the lines show; pointing at a
+   concern, or tabbing into its links, leaves only its own. No script: :has()
+   reads the row's data-zone. A browser without :has() keeps the rest state.
    -------------------------------------------------------------------------- */
 
 .finder { display: grid; gap: var(--s-6); }
@@ -552,7 +559,8 @@ a.more:hover .ico { transform: translateX(.48rem); }
 
 /* --------------------------------------------------------------------------
    The goal line — the sentence the introduction exists for, a step
-   under the title, in two lines: the first in the soft colour, the second in the heading's.
+   under the title, in two lines: the first in the soft colour, the second
+   in plum.
    -------------------------------------------------------------------------- */
 
 #sv-main .goal {

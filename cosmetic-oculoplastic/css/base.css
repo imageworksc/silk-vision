@@ -88,8 +88,6 @@ body { margin: 0; }
 
 .band { padding-block: var(--band-y); position: relative; }
 .band--paper { background: var(--paper); }
-/* A band that backs up a claim rather than making one: about half the air. */
-.band--slim { padding-block: clamp(4rem, 5vw, 6.4rem); }
 
 /* Dark context re-points the semantic colours and every child follows. The
    hero is on this list even though it brings its own background: without it
@@ -113,8 +111,6 @@ body { margin: 0; }
 
 .stack { display: flex; flex-direction: column; gap: var(--s-5); align-items: flex-start; }
 .stack--loose { gap: var(--s-7); }
-.stack--center { align-items: center; text-align: center; }
-.stack--center p { margin-inline: auto; }
 
 .cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
 
