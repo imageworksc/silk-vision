@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Version 2: the services with a side menu. Everything else is version 1.
+<!-- Version 2: version 1 plus a floating menu of the services.
      Cosmetic & Oculoplastic Services — the hub page, on the shared Silk
      Vision system. The copy is the approved draft, word for word; what is
      still missing is marked [PENDING] here and listed in README.md. -->
@@ -79,12 +79,12 @@
 <link rel="stylesheet" href="../css/menu.css?v=17">
 <link rel="stylesheet" href="../css/components.css?v=17">
 <link rel="stylesheet" href="../css/sections.css?v=17">
-<link rel="stylesheet" href="../css/side-menu.css?v=17">
+<link rel="stylesheet" href="../css/float-menu.css?v=17">
 <link rel="stylesheet" href="../css/type.css?v=17">
 <link rel="stylesheet" href="../css/motion.css?v=17">
 
 <script src="../js/main.js?v=17" defer></script>
-<script src="../js/side-menu.js?v=17" defer></script>
+<script src="../js/float-menu.js?v=17" defer></script>
 <script src="../js/menu.js?v=17" defer></script>
 </head>
 <body>
@@ -365,218 +365,265 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES — the menu beside the services it lists. It stays in
-       view and marks the treatment being read; under 64rem it is a bar
-       under the header (css/side-menu.css, js/side-menu.js) ============= -->
-  <div class="band band--paper" id="services">
-    <div class="wrap guide">
-      <div class="stack head guide__intro" data-reveal>
+  <!-- ===== SERVICES — the whole list before any detail, in the reading
+       column: each group in a ruled row, its treatments one to a line, every
+       one jumping to its own entry ====================================== -->
+  <section class="band" id="services" aria-labelledby="services-title">
+    <div class="wrap wrap--read stack stack--loose">
+      <div class="stack head" data-reveal>
         <h2 id="services-title">Explore Our Cosmetic &amp; Oculoplastic Services</h2>
         <p class="lead lead--wide">From refreshing your appearance to correcting eyelid conditions that affect your vision and comfort, our treatments are tailored to your individual needs.</p>
       </div>
+      <ul class="topics full" data-reveal>
+        <li class="topic topic--list">
+          <svg class="ico" aria-hidden="true"><use href="#i-lift"/></svg>
+          <h3>Cosmetic Eyelid Surgery &amp; Brow Lifts</h3>
+          <ul>
+            <li><a href="#upper-eyelid-lift">Upper Eyelid Lift</a></li>
+            <li><a href="#lower-eyelid-lift">Lower Eyelid Lift</a></li>
+            <li><a href="#brow-lift">Brow Lift</a></li>
+          </ul>
+        </li>
+        <li class="topic topic--list">
+          <svg class="ico" aria-hidden="true"><use href="#i-restore"/></svg>
+          <h3>Functional &amp; Reconstructive Procedures</h3>
+          <ul>
+            <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></li>
+            <li><a href="#entropion">Entropion</a></li>
+            <li><a href="#ectropion">Ectropion</a></li>
+            <li><a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></li>
+          </ul>
+        </li>
+        <li class="topic topic--list">
+          <svg class="ico" aria-hidden="true"><use href="#i-syringe"/></svg>
+          <h3>Non-Surgical Cosmetic Treatments</h3>
+          <ul>
+            <li><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-      <nav class="side-menu" aria-labelledby="services-title">
-        <button class="side-menu__toggle" type="button" aria-expanded="false" aria-controls="side-menu-list"><span>Explore Our Treatments</span><svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
-        <ul class="side-menu__list" id="side-menu-list">
-          <li class="side-menu__group">
-            <a href="#cosmetic"><svg class="ico" aria-hidden="true"><use href="#i-lift"/></svg>Cosmetic Eyelid Surgery &amp; Brow Lifts</a>
-            <ul>
-              <li><a href="#upper-eyelid-lift">Upper Eyelid Lift</a></li>
-              <li><a href="#lower-eyelid-lift">Lower Eyelid Lift</a></li>
-              <li><a href="#brow-lift">Brow Lift</a></li>
-            </ul>
-          </li>
-          <li class="side-menu__group">
-            <a href="#functional"><svg class="ico" aria-hidden="true"><use href="#i-restore"/></svg>Functional &amp; Reconstructive Procedures</a>
-            <ul>
-              <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></li>
-              <li><a href="#entropion">Entropion</a></li>
-              <li><a href="#ectropion">Ectropion</a></li>
-              <li><a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></li>
-            </ul>
-          </li>
-          <li class="side-menu__group">
-            <a href="#non-surgical"><svg class="ico" aria-hidden="true"><use href="#i-syringe"/></svg>Non-Surgical Cosmetic Treatments</a>
-            <ul>
-              <li><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></li>
-            </ul>
-          </li>
+  <!-- ===== FLOATING MENU — the list above, kept at hand once it has
+       scrolled away (css/float-menu.css, js/float-menu.js) ============== -->
+  <nav class="float-menu" aria-labelledby="services-title">
+    <button class="float-menu__toggle" type="button" aria-expanded="false" aria-controls="float-menu-list">
+      <span class="float-menu__icons" aria-hidden="true">
+        <svg class="ico"><use href="#i-lift"/></svg>
+        <svg class="ico"><use href="#i-restore"/></svg>
+        <svg class="ico"><use href="#i-syringe"/></svg>
+      </span>
+      <span class="float-menu__label">Explore Our Treatments</span>
+      <svg class="ico float-menu__chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+    </button>
+    <ul class="float-menu__list" id="float-menu-list">
+      <li class="float-menu__group">
+        <a href="#cosmetic"><svg class="ico" aria-hidden="true"><use href="#i-lift"/></svg>Cosmetic Eyelid Surgery &amp; Brow Lifts</a>
+        <ul>
+          <li><a href="#upper-eyelid-lift">Upper Eyelid Lift</a></li>
+          <li><a href="#lower-eyelid-lift">Lower Eyelid Lift</a></li>
+          <li><a href="#brow-lift">Brow Lift</a></li>
         </ul>
-      </nav>
+      </li>
+      <li class="float-menu__group">
+        <a href="#functional"><svg class="ico" aria-hidden="true"><use href="#i-restore"/></svg>Functional &amp; Reconstructive Procedures</a>
+        <ul>
+          <li><a href="#ptosis">Droopy Eyelid Repair (Ptosis)</a></li>
+          <li><a href="#entropion">Entropion</a></li>
+          <li><a href="#ectropion">Ectropion</a></li>
+          <li><a href="#eyelid-lesions">Eyelid Lesions &amp; Growths</a></li>
+        </ul>
+      </li>
+      <li class="float-menu__group">
+        <a href="#non-surgical"><svg class="ico" aria-hidden="true"><use href="#i-syringe"/></svg>Non-Surgical Cosmetic Treatments</a>
+        <ul>
+          <li><a href="#botox-fillers">Botox &amp; Dermal Fillers</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
 
-      <div class="guide__body">
-
-        <!-- Cosmetic surgery: a treatment to a row, each beside its drawing -->
-        <section class="guide__part stack stack--loose" id="cosmetic" aria-labelledby="cosmetic-title">
-          <div class="stack head" data-reveal>
-            <h2 id="cosmetic-title">Cosmetic Eyelid Surgery &amp; Brow Lifts</h2>
-            <p class="lead lead--wide">Restore a more open, rested appearance with procedures designed around your natural facial features.</p>
+  <!-- ===== COSMETIC SURGERY — three procedures side by side, each under a
+       drawing that marks in plum the area it treats ====================== -->
+  <section class="band band--paper" id="cosmetic" aria-labelledby="cosmetic-title">
+    <div class="wrap stack stack--loose">
+      <div class="stack head" data-reveal>
+        <h2 id="cosmetic-title">Cosmetic Eyelid Surgery &amp; Brow Lifts</h2>
+        <p class="lead lead--wide">Restore a more open, rested appearance with procedures designed around your natural facial features.</p>
+      </div>
+      <ul class="procs procs--three full" data-reveal>
+        <li class="proc" id="upper-eyelid-lift">
+          <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
+            <use href="#eye-open"/><use href="#eye-brow"/>
+            <use class="eye__mark eye__mark--area" href="#eye-hood"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Upper Eyelid Lift</h3>
+            <p class="proc__aka">Blepharoplasty</p>
+            <p>Remove excess upper eyelid skin and address the heavy, hooded appearance that can make your eyes look tired or interfere with your vision.</p>
+            <!-- [PENDING: Upper Eyelid Lift page URL] -->
+            <span class="more">Explore Upper Eyelid Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
-          <ul class="procs procs--list full" data-reveal>
-            <li class="proc" id="upper-eyelid-lift">
-              <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
-                <use href="#eye-open"/><use href="#eye-brow"/>
-                <use class="eye__mark eye__mark--area" href="#eye-hood"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Upper Eyelid Lift</h3>
-                <p class="proc__aka">Blepharoplasty</p>
-                <p>Remove excess upper eyelid skin and address the heavy, hooded appearance that can make your eyes look tired or interfere with your vision.</p>
-                <!-- [PENDING: Upper Eyelid Lift page URL] -->
-                <span class="more">Explore Upper Eyelid Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </li>
-            <li class="proc" id="lower-eyelid-lift">
-              <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
-                <use href="#eye-open"/><use href="#eye-brow"/>
-                <use class="eye__mark eye__mark--area" href="#eye-bag"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Lower Eyelid Lift</h3>
-                <p class="proc__aka">Blepharoplasty</p>
-                <p>Reduce under-eye bags, puffiness and loose skin for a smoother, more refreshed appearance around your eyes.</p>
-                <!-- [PENDING: Lower Eyelid Lift page URL] -->
-                <span class="more">Explore Lower Eyelid Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </li>
-            <li class="proc" id="brow-lift">
-              <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
-                <use href="#eye-open"/>
-                <use href="#eye-brow" transform="translate(0 16)"/>
-                <use class="eye__mark eye__mark--area" href="#eye-brow-line" transform="translate(0 -10)"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Brow Lift</h3>
-                <p>Lift and reposition sagging eyebrows to reduce heaviness above the eyes and create a more open appearance across the upper face.</p>
-                <a class="more" href="https://www.silkvision.net/eyebrow-forehead-lift">Explore Brow Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Ziplyft: no entry of its own in the menu, so it lights its group -->
-        <section class="guide__part guide__panel band--deep stack stack--loose" id="ziplyft" data-menu="cosmetic" aria-labelledby="ziplyft-title">
-          <div class="stack" data-reveal>
-            <div class="stack head">
-              <h2 id="ziplyft-title">A Real Eyelid Lift. A&nbsp;Simpler Experience.</h2>
-              <h3 class="subhead">Introducing Ziplyft™</h3>
-            </div>
-            <div class="prose">
-              <p class="first">Ziplyft is a minimally invasive upper eyelid lift offered at Silk Vision. It removes excess upper eyelid skin <strong class="hl">without the need for traditional sutures or general anesthesia</strong>.</p>
-              <p>For qualified patients, Ziplyft offers an alternative to traditional upper blepharoplasty.</p>
-            </div>
-            <div class="cluster">
-              <a class="btn btn--solid" href="https://www.silkvision.net/ziplyft-eyelid-lift">Discover Ziplyft
-                <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="btn btn--ghost" href="https://www.silkvision.net/ziplyft-eyelid-lift#results">See Before &amp; After Results
-                <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
+        </li>
+        <li class="proc" id="lower-eyelid-lift">
+          <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
+            <use href="#eye-open"/><use href="#eye-brow"/>
+            <use class="eye__mark eye__mark--area" href="#eye-bag"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Lower Eyelid Lift</h3>
+            <p class="proc__aka">Blepharoplasty</p>
+            <p>Reduce under-eye bags, puffiness and loose skin for a smoother, more refreshed appearance around your eyes.</p>
+            <!-- [PENDING: Lower Eyelid Lift page URL] -->
+            <span class="more">Explore Lower Eyelid Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </div>
-          <div class="guide__pair" data-reveal>
-            <!-- Case 03 of the Ziplyft page: a Silk Vision patient. -->
-            <div class="ba">
-              <img src="../images/cases/case3-before.jpg" width="1200" height="630" loading="lazy" alt="A patient’s upper eyelids before Ziplyft">
-              <img class="ba__after" src="../images/cases/case3-after.jpg" width="1200" height="630" loading="lazy" alt="The same patient’s upper eyelids after Ziplyft">
-              <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
-              <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
-              <span class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg class="ico" aria-hidden="true"><use href="#i-drag"/></svg></span></span>
-              <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare before and after Ziplyft">
-            </div>
-            <ul class="facts" aria-label="Ziplyft at a glance">
-              <li>Procedure typically takes less than 15 minutes</li>
-              <li>Performed in the physician’s office</li>
-              <li>Local anesthetic only</li>
-              <li>No stitches or cautery</li>
-              <li>Typically ready for social events within 7–10 days</li>
-            </ul>
+        </li>
+        <li class="proc" id="brow-lift">
+          <svg class="eye" viewBox="30 -32 200 196" aria-hidden="true">
+            <use href="#eye-open"/>
+            <use href="#eye-brow" transform="translate(0 16)"/>
+            <use class="eye__mark eye__mark--area" href="#eye-brow-line" transform="translate(0 -10)"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Brow Lift</h3>
+            <p>Lift and reposition sagging eyebrows to reduce heaviness above the eyes and create a more open appearance across the upper face.</p>
+            <a class="more" href="https://www.silkvision.net/eyebrow-forehead-lift">Explore Brow Lifts<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <p class="fine">Individual results and recovery times vary.</p>
-        </section>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-        <!-- Functional & reconstructive: the insurance line closes it -->
-        <section class="guide__part stack stack--loose" id="functional" aria-labelledby="functional-title">
-          <div class="stack head" data-reveal>
-            <h2 id="functional-title">Eyelid Surgery That Goes Beyond Appearance</h2>
-            <p class="lead lead--wide">Some eyelid conditions can affect your vision, cause discomfort or compromise the health of your eyes. Oculoplastic surgery can help restore proper eyelid position and function.</p>
+  <!-- ===== ZIPLYFT — the featured procedure, on navy: the copy beside a
+       real before and after, the five facts in one ruled row ============= -->
+  <section class="band band--deep" id="ziplyft" data-menu="cosmetic" aria-labelledby="ziplyft-title">
+    <div class="wrap stack stack--loose">
+      <div class="split split--middle split--copy-wide full">
+        <div class="stack" data-reveal>
+          <div class="stack head">
+            <h2 id="ziplyft-title">A Real Eyelid Lift. A&nbsp;Simpler Experience.</h2>
+            <h3 class="subhead">Introducing Ziplyft™</h3>
           </div>
-          <ul class="procs procs--list full" data-reveal>
-            <li class="proc" id="ptosis">
-              <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
-                <use href="#eye-drooped"/>
-                <use class="eye__mark eye__mark--line" href="#eye-upper"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Droopy Eyelid Repair (Ptosis)</h3>
-                <p>Correct a low or drooping upper eyelid that affects your appearance or interferes with your vision.</p>
-                <!-- [PENDING: Ptosis Repair page URL] -->
-                <span class="more">Explore Ptosis Repair<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </li>
-            <li class="proc" id="entropion">
-              <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
-                <use href="#eye-open"/>
-                <use class="eye__mark" href="#eye-lashes-in"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Entropion</h3>
-                <p>Correct an inward-turning eyelid that causes eyelashes to rub against the eye, resulting in irritation and discomfort.</p>
-                <a class="more" href="https://www.silkvision.net/entropion-treatment-northern-virginia">Explore Entropion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="proc" id="ectropion">
-              <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
-                <use class="eye__mark eye__mark--solid" href="#eye-turned-out"/>
-                <use href="#eye-open"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Ectropion</h3>
-                <p>Correct an outward-turning eyelid that can cause excessive tearing, dryness and exposure of the eye’s surface.</p>
-                <a class="more" href="https://www.silkvision.net/ectropion-treatment-northern-virginia">Explore Ectropion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-            </li>
-            <li class="proc" id="eyelid-lesions">
-              <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
-                <use href="#eye-open"/>
-                <use class="eye__mark eye__mark--solid" href="#eye-bump"/>
-                <use class="eye__mark eye__mark--line" href="#eye-bump-ring"/>
-              </svg>
-              <div class="proc__text">
-                <h3>Eyelid Lesions &amp; Growths</h3>
-                <p>Specialized evaluation and removal of eyelid bumps, cysts and other growths, with careful attention to appearance and eye health.</p>
-                <!-- [PENDING: Eyelid Lesions page URL] -->
-                <span class="more">Explore Eyelid Lesion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-              </div>
-            </li>
-          </ul>
-          <p class="insurance" data-reveal>
-            <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
-            <span>Medically necessary eyelid procedures may qualify for insurance coverage.</span>
-          </p>
-        </section>
-
-        <!-- Non-surgical -->
-        <section class="guide__part stack stack--loose" id="non-surgical" aria-labelledby="nonsurgical-title">
-          <h2 id="nonsurgical-title">Facial Rejuvenation Without Surgery</h2>
-          <div class="guide__pair" data-reveal>
-            <figure class="frame frame--wide">
-              <img src="../images/eye-lines.jpg" width="1600" height="1200" loading="lazy"
-                   alt="Close side view of a woman’s eye with fine lines at its outer corner">
-            </figure>
-            <div class="stack" id="botox-fillers">
-              <h3>Botox &amp; Dermal Fillers</h3>
-              <div class="prose">
-                <p class="first">Soften facial lines, address wrinkles and restore lost facial volume with non-surgical cosmetic injections.</p>
-                <p>Whether you’re interested in subtle improvements or complementing the results of eyelid surgery, we’ll recommend <strong class="hl">treatments based on your facial anatomy and aesthetic goals</strong>.</p>
-              </div>
-              <!-- [PENDING: Botox & Fillers page URL] -->
-              <span class="more">Explore Botox &amp; Fillers<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-            </div>
+          <div class="prose">
+            <p class="first">Ziplyft is a minimally invasive upper eyelid lift offered at Silk Vision. It removes excess upper eyelid skin <strong class="hl">without the need for traditional sutures or general anesthesia</strong>.</p>
+            <p>For qualified patients, Ziplyft offers an alternative to traditional upper blepharoplasty.</p>
           </div>
-        </section>
-
+          <div class="cluster">
+            <a class="btn btn--solid" href="https://www.silkvision.net/ziplyft-eyelid-lift">Discover Ziplyft
+              <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="https://www.silkvision.net/ziplyft-eyelid-lift#results">See Before &amp; After Results
+              <svg class="ico ico--arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <!-- Case 03 of the Ziplyft page: a Silk Vision patient. -->
+        <div class="ba" data-reveal>
+          <img src="../images/cases/case3-before.jpg" width="1200" height="630" loading="lazy" alt="A patient’s upper eyelids before Ziplyft">
+          <img class="ba__after" src="../images/cases/case3-after.jpg" width="1200" height="630" loading="lazy" alt="The same patient’s upper eyelids after Ziplyft">
+          <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+          <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+          <span class="ba__handle" aria-hidden="true"><span class="ba__knob"><svg class="ico" aria-hidden="true"><use href="#i-drag"/></svg></span></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare before and after Ziplyft">
+        </div>
+      </div>
+      <div class="stack full" data-reveal>
+        <ul class="facts" aria-label="Ziplyft at a glance">
+          <li>Procedure typically takes less than 15 minutes</li>
+          <li>Performed in the physician’s office</li>
+          <li>Local anesthetic only</li>
+          <li>No stitches or cautery</li>
+          <li>Typically ready for social events within 7–10 days</li>
+        </ul>
+        <p class="fine">Individual results and recovery times vary.</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ===== FUNCTIONAL & RECONSTRUCTIVE — four conditions, two by two, each
+       beside its drawing; the insurance line closes the band ============= -->
+  <section class="band" id="functional" aria-labelledby="functional-title">
+    <div class="wrap stack stack--loose">
+      <div class="stack head" data-reveal>
+        <h2 id="functional-title">Eyelid Surgery That Goes Beyond Appearance</h2>
+        <p class="lead lead--wide">Some eyelid conditions can affect your vision, cause discomfort or compromise the health of your eyes. Oculoplastic surgery can help restore proper eyelid position and function.</p>
+      </div>
+      <ul class="procs procs--two full" data-reveal>
+        <li class="proc proc--row" id="ptosis">
+          <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
+            <use href="#eye-drooped"/>
+            <use class="eye__mark eye__mark--line" href="#eye-upper"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Droopy Eyelid Repair (Ptosis)</h3>
+            <p>Correct a low or drooping upper eyelid that affects your appearance or interferes with your vision.</p>
+            <!-- [PENDING: Ptosis Repair page URL] -->
+            <span class="more">Explore Ptosis Repair<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </li>
+        <li class="proc proc--row" id="entropion">
+          <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
+            <use href="#eye-open"/>
+            <use class="eye__mark" href="#eye-lashes-in"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Entropion</h3>
+            <p>Correct an inward-turning eyelid that causes eyelashes to rub against the eye, resulting in irritation and discomfort.</p>
+            <a class="more" href="https://www.silkvision.net/entropion-treatment-northern-virginia">Explore Entropion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="proc proc--row" id="ectropion">
+          <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
+            <use class="eye__mark eye__mark--solid" href="#eye-turned-out"/>
+            <use href="#eye-open"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Ectropion</h3>
+            <p>Correct an outward-turning eyelid that can cause excessive tearing, dryness and exposure of the eye’s surface.</p>
+            <a class="more" href="https://www.silkvision.net/ectropion-treatment-northern-virginia">Explore Ectropion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="proc proc--row" id="eyelid-lesions">
+          <svg class="eye" viewBox="30 22 186 140" aria-hidden="true">
+            <use href="#eye-open"/>
+            <use class="eye__mark eye__mark--solid" href="#eye-bump"/>
+            <use class="eye__mark eye__mark--line" href="#eye-bump-ring"/>
+          </svg>
+          <div class="proc__text">
+            <h3>Eyelid Lesions &amp; Growths</h3>
+            <p>Specialized evaluation and removal of eyelid bumps, cysts and other growths, with careful attention to appearance and eye health.</p>
+            <!-- [PENDING: Eyelid Lesions page URL] -->
+            <span class="more">Explore Eyelid Lesion Treatment<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </div>
+        </li>
+      </ul>
+      <p class="insurance" data-reveal>
+        <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>Medically necessary eyelid procedures may qualify for insurance coverage.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== NON-SURGICAL — the copy beside the lines it talks about ======= -->
+  <section class="band band--tint" id="non-surgical" aria-labelledby="nonsurgical-title">
+    <div class="wrap split split--middle split--wide-gutter">
+      <figure class="frame frame--wide" data-reveal>
+        <img src="../images/eye-lines.jpg" width="1600" height="1200" loading="lazy"
+             alt="Close side view of a woman’s eye with fine lines at its outer corner">
+      </figure>
+      <div class="stack stack--loose" data-reveal>
+        <h2 id="nonsurgical-title">Facial Rejuvenation Without Surgery</h2>
+        <div class="stack" id="botox-fillers">
+          <h3>Botox &amp; Dermal Fillers</h3>
+          <div class="prose">
+            <p class="first">Soften facial lines, address wrinkles and restore lost facial volume with non-surgical cosmetic injections.</p>
+            <p>Whether you’re interested in subtle improvements or complementing the results of eyelid surgery, we’ll recommend <strong class="hl">treatments based on your facial anatomy and aesthetic goals</strong>.</p>
+          </div>
+          <!-- [PENDING: Botox & Fillers page URL] -->
+          <span class="more">Explore Botox &amp; Fillers<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ===== CONCERNS — the visitor's own words, each with the treatments on
        this page that answer it. Pointing at a row lights its area on the

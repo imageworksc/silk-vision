@@ -33,16 +33,18 @@ cosmetic set"), in page order:
 
 The FAQ answers in the JSON-LD match the page word for word; keep them in step.
 
-## Version 2: side menu
+## Version 2: floating menu
 
 https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/v2/
 
-`v2/index.html` is the same page and the same copy, with the services in one
-column and their list as a menu beside them. It stays in view and marks the
-treatment being read; under 1024px it is a bar under the header that opens the
-list. It uses the files above plus `css/side-menu.css` and `js/side-menu.js`,
-which version 1 does not load. A copy change has to be made in both pages until
-one is chosen; then delete the other.
+`v2/index.html` is version 1 plus a menu that floats over the page: once the
+services list has scrolled away it comes back at the side, marks the treatment
+being read, and leaves after the concerns list. From 1920px the whole list is
+open in the margin; from 1344px it is a strip of the three icons that opens it;
+below that, a button with the current treatment's name. It uses the files above
+plus `css/float-menu.css` and `js/float-menu.js`, which version 1 does not load.
+A change to the page has to be made in both until one is chosen; then delete
+the other.
 
 ## Running inside Drupal
 
