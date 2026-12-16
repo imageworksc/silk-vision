@@ -19,6 +19,7 @@ built from the practice's own colours, type and photography.
 | Page | What it is |
 | --- | --- |
 | [cosmetic-oculoplastic/](https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/) | Cosmetic & Oculoplastic Services, the hub page, with the polished menu. Own CSS, JS and [README](cosmetic-oculoplastic/README.md) |
+| [cosmetic-oculoplastic/v2/](https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/v2/) | Version 2 of the same page: the services with a side menu. Shares the CSS, JS and images of version 1 |
 
 ## Shared design
 

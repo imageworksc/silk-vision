@@ -33,6 +33,17 @@ cosmetic set"), in page order:
 
 The FAQ answers in the JSON-LD match the page word for word; keep them in step.
 
+## Version 2: side menu
+
+https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/v2/
+
+`v2/index.html` is the same page and the same copy, with the services in one
+column and their list as a menu beside them. It stays in view and marks the
+treatment being read; under 1024px it is a bar under the header that opens the
+list. It uses the files above plus `css/side-menu.css` and `js/side-menu.js`,
+which version 1 does not load. A copy change has to be made in both pages until
+one is chosen; then delete the other.
+
 ## Running inside Drupal
 
 The field holds `main#sv-main` and the sticky call bar; the site keeps its own
