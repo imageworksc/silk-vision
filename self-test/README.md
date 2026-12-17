@@ -31,8 +31,8 @@ in `css/sections.css`.
 - Field names are the ones in the draft.
 
 Past 1920px the page grows at half the rate of the screen, and no more than the
-screen's height allows, so the card always fits (end of `css/sections.css`). The
-other pages still grow at the full rate.
+screen's height allows, so the card always fits (end of `css/sections.css`).
+The Cosmetic & Oculoplastic page does the same.
 
 Words added for the steps: "Question 1 of 9", "Last step", "Back", "Next", and
 the messages under the contact fields.
