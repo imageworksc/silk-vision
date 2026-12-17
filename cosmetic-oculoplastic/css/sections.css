@@ -5,11 +5,11 @@
 
 /* --------------------------------------------------------------------------
    Hero
-   The photograph as the background, a navy scrim over it, the copy on the
-   left. The face sits at the right edge of the photograph and the rest is
-   a pale wall, so from 48rem the scrim is near solid behind the copy and
-   opens over the face. Worst case, white on the pale wall under the copy:
-   9:1. Phones: the copy covers the whole band, so the scrim is even.
+   The eyelid photograph from silkvision.net, a navy scrim over it, the copy
+   on the left. The file is 1000px wide, so from 75rem it takes the right
+   side only, where it stays sharp, and the scrim starts solid at its edge
+   and opens past the copy: 7:1 at worst, white on skin under the second
+   button. Below that the copy covers the photograph, so the scrim is even.
    -------------------------------------------------------------------------- */
 
 .hero {
@@ -17,27 +17,27 @@
   display: flex;
   align-items: center;
   padding-block: var(--s-9);
-  /* [PENDING: move to Cloudinary with the section photographs.] */
-  background: var(--ink-800) url('../images/hero-1800.jpg') 100% 10% / cover no-repeat;
+  background: var(--ink-800);
   overflow: hidden;
   isolation: isolate;
 }
 @media (min-width: 60rem) { .hero { padding-block: var(--s-11); } }
 
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--fill-scrim);
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0; }
+.hero::after {
+  z-index: -2;
+  /* [PENDING: move to Cloudinary with the section photographs.] */
+  background: url('../images/hero-eyelid.jpg') 60% 40% / cover no-repeat;
 }
-@media (min-width: 48rem) {
+.hero::before { z-index: -1; background: var(--fill-scrim); }
+@media (min-width: 75rem) {
+  .hero::after { inset-inline-start: 40%; }
   .hero::before {
     background: linear-gradient(90deg,
-      rgb(1 34 58 / .92) 0%,
-      rgb(1 34 58 / .88) 46%,
-      rgb(1 34 58 / .5) 68%,
-      rgb(1 34 58 / .16) 100%);
+      rgb(1 34 58) 40%,
+      rgb(1 34 58 / .85) 54%,
+      rgb(1 34 58 / .62) 67%,
+      rgb(1 34 58 / .1) 88%);
   }
 }
 
@@ -316,11 +316,6 @@ strong.hl {
   /* The 44px target grows with the rest, or rows tighten and the icons
      centred on them drift off their line. At 1920 it is still 44. */
   :root { --tap: 4.4rem; }
-  .hero { background-image: url('../images/hero-3000.jpg'); }
-}
-/* 4K and 5K at 100% scaling: the hero is over 3000px wide. */
-@media (min-width: 200rem) {
-  .hero { background-image: url('../images/hero-4800.jpg'); }
 }
 
 /* --------------------------------------------------------------------------

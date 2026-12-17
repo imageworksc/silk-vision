@@ -63,7 +63,9 @@ This page has not been tested inside the live theme yet.
 - **Concern to treatment pairs**: assembled from the page's copy, to be confirmed
   by a physician.
 - **Meta description**: a draft made from the page's own copy.
-- **Photographs**: hero, eye close-up and consultation are stand-ins from the
+- **Hero photograph**: `SV Eyelid Image.jpg` from silkvision.net (the eyelid
+  malpositions article), 1000px wide. Ask for the original file for 4K screens.
+- **Photographs**: eye close-up and consultation are stand-ins from the
   other Silk Vision pages; confirm or replace, and move to Cloudinary.
 - **Share image**: `og:image`, for when the page is shared.
 - **Go live**: remove the `noindex` meta tag.
