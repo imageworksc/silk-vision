@@ -1,17 +1,19 @@
 /* ==========================================================================
    The self-test
    Without this file the form still works: every question shows and the
-   browser checks the required fields. With it, the card asks one question
-   at a time, says what is wrong in words under each field, and "None of
-   the above" clears the other boxes (and the other way round).
+   browser checks the required fields. With it, "None of the above" clears
+   the other boxes (and the other way round), the contact fields say what is
+   wrong in words, and the card asks one question at a time. The list
+   version, form.test--list, gets everything but the steps.
    ========================================================================== */
 
 'use strict';
 
-const setupSelfTest = () => {
-  const form = document.getElementById('selftest');
-  if (!form) return;
+/* --------------------------------------------------------------------------
+   One question at a time
+   -------------------------------------------------------------------------- */
 
+const setupSteps = (form) => {
   const steps = [...form.querySelectorAll('.test__step')];
   const last = steps.length - 1;
   const stage = form.querySelector('.test__steps');
@@ -22,7 +24,6 @@ const setupSelfTest = () => {
   const next = form.querySelector('.test__next');
   const send = form.querySelector('.test__send');
   const after = form.querySelector('.test__after');
-  const status = form.querySelector('.test__status');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ADVANCE_MS = 320;  // long enough to see the answer take its colour
   const LEAVE_MS = 220;    // the fade out in css/components.css, .test[data-leaving]
@@ -31,8 +32,6 @@ const setupSelfTest = () => {
 
   let current = 0;
   let timer = 0;
-
-  /* ---------- One question at a time ---------- */
 
   const show = (i) => {
     clearTimeout(timer);
@@ -94,6 +93,35 @@ const setupSelfTest = () => {
     timer = setTimeout(() => { if (current === from) go(from + 1); }, ADVANCE_MS);
   });
 
+  // Enter in an earlier question's field means "next", not "send".
+  form.addEventListener('submit', (e) => {
+    if (current === last) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    go(current + 1);
+  });
+
+  form.dataset.ready = '';
+  progress.hidden = false;
+  show(0);
+};
+
+/* --------------------------------------------------------------------------
+   The form — both versions
+   -------------------------------------------------------------------------- */
+
+const setupSelfTest = () => {
+  const form = document.getElementById('selftest');
+  if (!form) return;
+  const status = form.querySelector('.test__status');
+
+  if (form.matches('.test--list')) {
+    // Enter in the optional field would send a list still being answered.
+    form.querySelector('#f-rx').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+  } else {
+    setupSteps(form);
+  }
+
   /* ---------- Answers that rule out the others ---------- */
 
   form.querySelectorAll('[data-exclusive]').forEach((step) => {
@@ -137,12 +165,6 @@ const setupSelfTest = () => {
   });
 
   form.addEventListener('submit', (e) => {
-    // Enter in an earlier question's field means "next", not "send".
-    if (current !== last) {
-      e.preventDefault();
-      go(current + 1);
-      return;
-    }
     const wrong = fields.filter((field) => !check(field));
     if (wrong.length) {
       e.preventDefault();
@@ -158,9 +180,6 @@ const setupSelfTest = () => {
   });
 
   form.noValidate = true;
-  form.dataset.ready = '';
-  progress.hidden = false;
-  show(0);
 };
 
 setupSelfTest();

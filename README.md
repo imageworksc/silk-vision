@@ -21,6 +21,7 @@ built from the practice's own colours, type and photography.
 | [cosmetic-oculoplastic/](https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/) | Cosmetic & Oculoplastic Services, the hub page, with the polished menu. Own CSS, JS and [README](cosmetic-oculoplastic/README.md) |
 | [cosmetic-oculoplastic/v2/](https://imageworksc.github.io/silk-vision/cosmetic-oculoplastic/v2/) | Version 2 of the same page, plus a floating menu of the services. Shares the CSS, JS and images of version 1 |
 | [self-test/](https://imageworksc.github.io/silk-vision/self-test/) | Vision Correction Self-Test, one question at a time. Own CSS, JS and [README](self-test/README.md) |
+| [self-test/v2/](https://imageworksc.github.io/silk-vision/self-test/v2/) | Version 2 of the self-test, all the questions in a list. Shares the CSS, JS and images of version 1 |
 
 ## Shared design
 

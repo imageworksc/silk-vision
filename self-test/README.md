@@ -5,13 +5,18 @@ client's draft, word for word and in the same order; the design is new, on the
 shared Silk Vision system (tokens, type, header and footer as on the Cosmetic
 & Oculoplastic page).
 
-Staging URL: https://imageworksc.github.io/silk-vision/self-test/
+Staging URLs:
+
+- Version 1, one question at a time: https://imageworksc.github.io/silk-vision/self-test/
+- Version 2, all the questions in a list: https://imageworksc.github.io/silk-vision/self-test/v2/
 
 ## Structure
 
 ```
-index.html
+index.html      version 1
+v2/index.html   version 2; shares the CSS, JS and images of version 1
 css/   fonts → tokens → base → menu → components → sections → type → motion
+       list (version 2 only)
 js/main.js  js/menu.js  js/self-test.js
 fonts/  images/  favicons
 ```
@@ -36,6 +41,16 @@ The Cosmetic & Oculoplastic page does the same.
 
 Words added for the steps: "Question 1 of 9", "Last step", "Back", "Next", and
 the messages under the contact fields.
+
+## Version 2: the list
+
+The same form, words and field names, with every question in view. From 960px
+the question is on the left and its answers on the right; below that, one under
+the other. There is no card, progress bar, Back or Next, and nothing moves on
+by itself. The rows are in `css/list.css`; `js/self-test.js` serves both
+versions and leaves out the steps when the form has `.test--list`.
+
+A change to the questions has to be made in both `index.html` files.
 
 ## Pending
 

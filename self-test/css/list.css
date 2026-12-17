@@ -1,0 +1,55 @@
+/* ==========================================================================
+   The self-test as a list — version 2
+   ==========================================================================
+   Loaded only by v2/index.html, after sections.css. The same form as version
+   1 without its card: each question is a ruled row, the question on the left
+   and its answers on the right, and the contact details are the last row.
+   ========================================================================== */
+
+/* The hero holds the title alone, so the photograph can show on the right. */
+.hero--list { background-position: 100% 48%; }
+@media (min-width: 64rem) {
+  .hero--list::before {
+    background: linear-gradient(90deg,
+      rgb(1 34 58 / .94) 35%,
+      rgb(1 34 58 / .78) 56%,
+      rgb(1 34 58 / .2) 90%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The rows
+   -------------------------------------------------------------------------- */
+
+.test--list { gap: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.test--list .test__steps { gap: 0; }
+.test--list .test__step { display: grid; padding-block: var(--s-6); border-block-start: 1px solid var(--hairline); }
+.test--list .test__step:first-child { padding-block-start: 0; border-block-start: 0; }
+
+/* Floated, a legend stops sitting on the fieldset's edge and becomes an
+   ordinary grid item. */
+.test--list .test__title { float: left; }
+.test--list :is(.answers, .fields) { margin-block-start: var(--s-4); }
+.test--list .test__actions { padding-block-end: var(--s-5); }
+.test--list .test__actions .btn--solid { margin-inline-start: 0; }
+
+@media (min-width: 60rem) {
+  .test--list {
+    --cols: minmax(0, 1fr) minmax(0, 1.45fr);
+    --col-gap: var(--s-9);
+  }
+  .test--list .test__step {
+    grid-template-columns: var(--cols);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--col-gap);
+    padding-block: var(--s-7);
+  }
+  .test--list :is(.test__title, .test__hint) { grid-column: 1; }
+  .test--list :is(.answers, .fields) { grid-column: 2; grid-row: 1 / span 2; margin-block-start: 0; }
+  .test--list .answers + .field { grid-column: 2; }
+
+  /* The button and the notes stay under the answers. */
+  .test--list :is(.test__actions, .test__after) { margin-inline-start: calc((100% - var(--col-gap)) * 1 / 2.45 + var(--col-gap)); }
+}
+
+.test--list[data-sent] { min-block-size: 24rem; }
