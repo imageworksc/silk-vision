@@ -31,11 +31,11 @@
 }
 .hero::before { z-index: -1; background: var(--fill-scrim); }
 @media (min-width: 75rem) {
-  .hero::after { inset-inline-start: 40%; }
+  .hero::after { inset-inline: 45% -5%; }  /* past the edge, so the eye sits clear of the copy */
   .hero::before {
     background: linear-gradient(90deg,
-      rgb(1 34 58) 40%,
-      rgb(1 34 58 / .85) 54%,
+      rgb(1 34 58) 45%,
+      rgb(1 34 58 / .85) 56%,
       rgb(1 34 58 / .62) 67%,
       rgb(1 34 58 / .1) 88%);
   }
