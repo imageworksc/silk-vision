@@ -44,11 +44,12 @@ the messages under the contact fields.
 
 ## Version 2: the list
 
-The same form, words and field names, with every question in view. From 960px
-the question is on the left and its answers on the right; below that, one under
-the other. There is no card, progress bar, Back or Next, and nothing moves on
+The same form, words and field names, with every question in view. Each
+question has its answers below it, in a centred 840px column. There is no card, progress bar, Back or Next, and nothing moves on
 by itself. The rows are in `css/list.css`; `js/self-test.js` serves both
 versions and leaves out the steps when the form has `.test--list`.
+
+The hero photograph (an eye exam) is from the blog on silkvision.net.
 
 A change to the questions has to be made in both `index.html` files.
 

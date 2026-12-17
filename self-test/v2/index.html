@@ -59,22 +59,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 
-<link rel="preload" as="image" fetchpriority="high" href="../images/hero-1400.jpg">
+<link rel="preload" as="image" fetchpriority="high" href="../images/hero-exam-1200.jpg" media="(max-width: 63.99rem)">
+<link rel="preload" as="image" fetchpriority="high" href="../images/hero-exam-2200.jpg" media="(min-width: 64rem)">
 <!-- Order matters: motion.css last so it can switch everything off.
      Bump ?v= on every deploy that touches CSS or JS. -->
-<link rel="stylesheet" href="../css/fonts.css?v=4">
-<link rel="stylesheet" href="../css/tokens.css?v=4">
-<link rel="stylesheet" href="../css/base.css?v=4">
-<link rel="stylesheet" href="../css/menu.css?v=4">
-<link rel="stylesheet" href="../css/components.css?v=4">
-<link rel="stylesheet" href="../css/sections.css?v=4">
-<link rel="stylesheet" href="../css/list.css?v=4">
-<link rel="stylesheet" href="../css/type.css?v=4">
-<link rel="stylesheet" href="../css/motion.css?v=4">
+<link rel="stylesheet" href="../css/fonts.css?v=5">
+<link rel="stylesheet" href="../css/tokens.css?v=5">
+<link rel="stylesheet" href="../css/base.css?v=5">
+<link rel="stylesheet" href="../css/menu.css?v=5">
+<link rel="stylesheet" href="../css/components.css?v=5">
+<link rel="stylesheet" href="../css/sections.css?v=5">
+<link rel="stylesheet" href="../css/list.css?v=5">
+<link rel="stylesheet" href="../css/type.css?v=5">
+<link rel="stylesheet" href="../css/motion.css?v=5">
 
-<script src="../js/main.js?v=4" defer></script>
-<script src="../js/menu.js?v=4" defer></script>
-<script src="../js/self-test.js?v=4" defer></script>
+<script src="../js/main.js?v=5" defer></script>
+<script src="../js/menu.js?v=5" defer></script>
+<script src="../js/self-test.js?v=5" defer></script>
 </head>
 <body>
 <!-- Stands in for the Drupal field the page is rendered in. See README. -->
@@ -310,10 +311,10 @@
     </div>
   </section>
 
-  <!-- ===== SELF-TEST — the nine questions in one ruled list, the contact
-       details as its last row ============================================ -->
+  <!-- ===== SELF-TEST — the nine questions one under the other, then the
+       contact details ==================================================== -->
   <section class="band" aria-label="Self-test">
-    <div class="wrap">
+    <div class="wrap wrap--read">
       <!-- The field names are the Drupal webform's machine names, so past
            submissions still line up. On the live site the form posts there. -->
       <form class="test test--list" id="selftest" action="#" method="post" aria-label="Vision Correction Self-Test">

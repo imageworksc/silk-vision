@@ -2,24 +2,36 @@
    The self-test as a list — version 2
    ==========================================================================
    Loaded only by v2/index.html, after sections.css. The same form as version
-   1 without its card: each question is a ruled row, the question on the left
-   and its answers on the right, and the contact details are the last row.
+   1 without its card: the questions one under the other, divided by a line,
+   each with its answers below it. The contact details come last.
    ========================================================================== */
 
-/* The hero holds the title alone, so the photograph can show on the right. */
-.hero--list { background-position: 100% 48%; }
+/* --------------------------------------------------------------------------
+   Hero — the title alone, so the photograph shows on the right. Below 64rem
+   there is no room beside the title and it stays behind, under the tint.
+   -------------------------------------------------------------------------- */
+
+/* [PENDING: move to Cloudinary.] */
+.hero--list { background: var(--ink-800) url('../images/hero-exam-1200.jpg') 50% 30% / cover no-repeat; }
 @media (min-width: 64rem) {
+  .hero--list { background-image: none; }
   .hero--list::before {
-    background: linear-gradient(90deg,
-      rgb(1 34 58 / .94) 35%,
-      rgb(1 34 58 / .78) 56%,
-      rgb(1 34 58 / .2) 90%);
+    inset-inline-start: auto;
+    inline-size: min(58%, 130rem);
+    background: url('../images/hero-exam-2200.jpg') 50% 32% / cover no-repeat;
+    /* Faded with a mask, not a gradient on top, which leaves a hairline
+       along the photograph's edge at some widths. */
+    --fade: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 28%, rgb(0 0 0 / .9) 55%);
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
   }
 }
 
 /* --------------------------------------------------------------------------
-   The rows
+   The list — in the centred 840px column of the Cosmetic & Oculoplastic page
    -------------------------------------------------------------------------- */
+
+.wrap--read { max-width: calc(84rem + 2 * var(--gutter)); }
 
 .test--list { gap: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .test--list .test__steps { gap: 0; }
@@ -32,24 +44,5 @@
 .test--list :is(.answers, .fields) { margin-block-start: var(--s-4); }
 .test--list .test__actions { padding-block-end: var(--s-5); }
 .test--list .test__actions .btn--solid { margin-inline-start: 0; }
-
-@media (min-width: 60rem) {
-  .test--list {
-    --cols: minmax(0, 1fr) minmax(0, 1.45fr);
-    --col-gap: var(--s-9);
-  }
-  .test--list .test__step {
-    grid-template-columns: var(--cols);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--col-gap);
-    padding-block: var(--s-7);
-  }
-  .test--list :is(.test__title, .test__hint) { grid-column: 1; }
-  .test--list :is(.answers, .fields) { grid-column: 2; grid-row: 1 / span 2; margin-block-start: 0; }
-  .test--list .answers + .field { grid-column: 2; }
-
-  /* The button and the notes stay under the answers. */
-  .test--list :is(.test__actions, .test__after) { margin-inline-start: calc((100% - var(--col-gap)) * 1 / 2.45 + var(--col-gap)); }
-}
 
 .test--list[data-sent] { min-block-size: 24rem; }
