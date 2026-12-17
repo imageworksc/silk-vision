@@ -42,14 +42,14 @@ The Cosmetic & Oculoplastic page does the same.
 Words added for the steps: "Question 1 of 9", "Last step", "Back", "Next", and
 the messages under the contact fields.
 
+Both versions share the hero photograph, `images/hero-slit-lamp-*.jpg`.
+
 ## Version 2: the list
 
 The same form, words and field names, with every question in view. Each
 question has its answers below it, in a centred 840px column. There is no card, progress bar, Back or Next, and nothing moves on
 by itself. The rows are in `css/list.css`; `js/self-test.js` serves both
 versions and leaves out the steps when the form has `.test--list`.
-
-The hero photograph (an eye exam) is from the blog on silkvision.net.
 
 A change to the questions has to be made in both `index.html` files.
 

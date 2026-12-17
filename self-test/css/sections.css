@@ -7,15 +7,13 @@
    The photograph under the shared navy scrim, with the question the page
    answers on the left and the self-test itself on the right: the first
    question is on screen when the page opens. Stacked below 64rem.
-   The photograph is cropped to its right side: the practice's name is
-   stitched on the uniform at the left and would run behind the title.
    -------------------------------------------------------------------------- */
 
 .hero {
   position: relative;
   padding-block: var(--s-7) var(--s-8);
   /* [PENDING: move to Cloudinary.] */
-  background: var(--ink-800) url('../images/hero-1400.jpg') 50% 30% / cover no-repeat;
+  background: var(--ink-800) url('../images/hero-slit-lamp-1400.jpg') 50% 40% / cover no-repeat;
   isolation: isolate;
 }
 .hero::before {
@@ -32,6 +30,8 @@
 }
 @media (min-width: 64rem) {
   .hero { padding-block: var(--s-8) var(--s-9); }
+  /* Dark behind the words, lighter around the card, so the photograph shows. */
+  .hero::before { background: linear-gradient(90deg, rgb(1 34 58 / .88) 42%, rgb(1 34 58 / .3) 72%); }
   .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 56rem); gap: var(--s-8); }
   /* Centred against the card while it holds one question; with all nine
      showing (no script) the title stays at the top. */
@@ -231,7 +231,7 @@
      and the footer stays at the bottom. */
   .field-html-code { display: flex; flex-direction: column; min-block-size: 100vh; }
   #sv-main { flex: 1 0 auto; display: grid; }
-  .hero { display: grid; align-items: center; background-image: url('../images/hero-2300.jpg'); }
+  .hero { display: grid; align-items: center; background-image: url('../images/hero-slit-lamp-2400.jpg'); }
 }
 
 /* The menu is set in px and scales by zoom (css/menu.css). Its steps there

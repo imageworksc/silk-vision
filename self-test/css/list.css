@@ -12,13 +12,13 @@
    -------------------------------------------------------------------------- */
 
 /* [PENDING: move to Cloudinary.] */
-.hero--list { background: var(--ink-800) url('../images/hero-exam-1200.jpg') 50% 30% / cover no-repeat; }
+.hero--list { background: var(--ink-800) url('../images/hero-slit-lamp-1400.jpg') 50% 40% / cover no-repeat; }
 @media (min-width: 64rem) {
   .hero--list { background-image: none; }
   .hero--list::before {
     inset-inline-start: auto;
     inline-size: min(58%, 130rem);
-    background: url('../images/hero-exam-2200.jpg') 50% 32% / cover no-repeat;
+    background: url('../images/hero-slit-lamp-2400.jpg') 50% 40% / cover no-repeat;
     /* Faded with a mask, not a gradient on top, which leaves a hairline
        along the photograph's edge at some widths. */
     --fade: linear-gradient(90deg, transparent, rgb(0 0 0 / .5) 28%, rgb(0 0 0 / .9) 55%);
