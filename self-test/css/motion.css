@@ -61,7 +61,6 @@
   .btn:hover { transform: none; }
 
   /* This hover moves something other than the element under the cursor, so
-     it has to be named or it escapes the contract. The menu keeps its own
-     reduced-motion rule in menu.css. */
+     it has to be named or it escapes the contract. */
   .btn:hover .ico--arrow { transform: none; }
 }

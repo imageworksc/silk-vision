@@ -2,8 +2,9 @@
 
 The self-test as a page of its own. The questions, answers and notes are the
 client's draft, word for word and in the same order; the design is new, on the
-shared Silk Vision system (tokens, type, header and footer as on the Cosmetic
-& Oculoplastic page).
+shared Silk Vision system (tokens, type and footer as on the Cosmetic &
+Oculoplastic page). Neither version has a menu: in Drupal the site's own header
+shows above the page, if one is wanted.
 
 Staging URLs:
 
@@ -15,9 +16,9 @@ Staging URLs:
 ```
 index.html      version 1
 v2/index.html   version 2; shares the CSS, JS and images of version 1
-css/   fonts → tokens → base → menu → components → sections → type → motion
+css/   fonts → tokens → base → components → sections → type → motion
        list (version 2 only)
-js/main.js  js/menu.js  js/self-test.js
+js/main.js  js/self-test.js
 fonts/  images/  favicons
 ```
 

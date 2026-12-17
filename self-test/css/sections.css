@@ -233,14 +233,3 @@
   #sv-main { flex: 1 0 auto; display: grid; }
   .hero { display: grid; align-items: center; background-image: url('../images/hero-slit-lamp-2400.jpg'); }
 }
-
-/* The menu is set in px and scales by zoom (css/menu.css). Its steps there
-   follow the width; here they follow the root size above, so the logo and
-   the button stay lined up with the page's column. */
-@media (min-width: 2240px) { #sv-header-wrap { zoom: 1; } }
-@media (min-width: 2240px) and (min-height: 970px) { #sv-header-wrap { zoom: 1.08; } }
-@media (min-width: 2560px) and (min-height: 1050px) { #sv-header-wrap { zoom: 1.17; } }
-@media (min-width: 3200px) and (min-height: 1200px) { #sv-header-wrap { zoom: 1.33; } }
-@media (min-width: 3840px) and (min-height: 1350px) { #sv-header-wrap { zoom: 1.5; } }
-@media (min-width: 4480px) and (min-height: 1500px) { #sv-header-wrap { zoom: 1.67; } }
-@media (min-width: 5120px) and (min-height: 1650px) { #sv-header-wrap { zoom: 1.83; } }

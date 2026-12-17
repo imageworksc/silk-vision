@@ -13,8 +13,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const root = document.documentElement;
 
 /* --------------------------------------------------------------------------
-   1 · Scroll state — the reading progress bar. The menu has its own script
-   (js/menu.js).
+   1 · Scroll state — the reading progress bar.
    -------------------------------------------------------------------------- */
 const setupScroll = () => {
   const bar = document.getElementById('progress');
