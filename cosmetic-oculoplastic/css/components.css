@@ -260,8 +260,10 @@ a.more:hover .ico { transform: translateX(.48rem); }
 
 .wrap--read { max-width: calc(84rem + 2 * var(--gutter)); }
 
-/* The column is the measure: the copy fills it, the titles too. */
+/* Titles, the list and the closing line fill the column. Running text stops
+   at 720px, the reading width. */
 #sv-main .wrap--read :is(h2, p, .head, .prose) { max-width: none; }
+#sv-main .wrap--read :is(.lead, .prose p) { max-width: 72rem; }
 
 /* --------------------------------------------------------------------------
    Topics — ruled rows: a name and the treatments it leads to, each a jump
