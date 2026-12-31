@@ -2,7 +2,11 @@
 
 The hub page for cosmetic and oculoplastic care. The copy is the approved draft
 of December 15, 2026, in the same order and word for word, less one procedure
-the client asked to take out on December 16; the design is new,
+the client asked to take out on December 16, with the client's changes of
+December 31 (Upper and Lower Eyelid Blepharoplasty for "Lift", minimally
+invasive eyelid lifts in the introduction, Dr. Lee's new bio paragraph). Only
+the consultation calls, the concerns list and the Entropion and Ectropion links
+are kept as calls to action; the design is new,
 on the shared Silk Vision system (tokens, type, header, footer and call bar as
 on the Entropion and Ectropion pages).
 
@@ -29,7 +33,9 @@ cosmetic set"), in page order:
 - `.procs`, the procedures beside or under their drawing,
 - `.finder`, the concerns list. Each concern links to the treatments on the page
   that answer it, and pointing at one lights its area on the drawing. CSS only,
-- `.goal`, `.physician`, `.photo-slot`, `.consult-phone`.
+- `.goal`, `.physician` (with `.physician__photo`), `.consult-phone`.
+
+`.photo-slot` and `.proc__aka` are left only for version 2.
 
 The FAQ answers in the JSON-LD match the page word for word; keep them in step.
 
@@ -45,8 +51,10 @@ below that, a button with the current treatment's name. A click on a treatment,
 there or in the services list, lights its background for about a second
 once the page arrives. It uses the files above
 plus `css/float-menu.css` and `js/float-menu.js`, which version 1 does not load.
-A change to the page has to be made in both until one is chosen; then delete
-the other.
+The client chose version 1 on December 31, 2026. Version 2 has not had that
+day's content changes, Dr. Lee's portrait or the cut calls to action, only the
+menu labels; delete it, with `css/float-menu.css` and `js/float-menu.js`, once
+it is no longer needed.
 
 ## Running inside Drupal
 
@@ -56,10 +64,9 @@ This page has not been tested inside the live theme yet.
 
 ## Pending from the practice
 
-- **Dr. Lee**: portrait (4:5, at least 900px wide) and the URL of his page. Both
-  show as placeholders.
-- **Page URLs**: Upper Eyelid Lift, Lower Eyelid Lift, Ptosis Repair, Eyelid
-  Lesions, Botox & Fillers. Their links are plain text (`span.more`) until then.
+- **Dr. Lee**: a larger original of his portrait (4:5, at least 900px wide).
+  `images/dr-lee.jpg` is 304×380, cropped from the newsletter; swap the file and
+  its `width`/`height` in `index.html`.
 - **Concern to treatment pairs**: assembled from the page's copy, to be confirmed
   by a physician.
 - **Meta description**: a draft made from the page's own copy.
