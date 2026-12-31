@@ -64,9 +64,6 @@ This page has not been tested inside the live theme yet.
 
 ## Pending from the practice
 
-- **Dr. Lee**: a larger original of his portrait (4:5, at least 900px wide).
-  `images/dr-lee.jpg` is 304×380, cropped from the newsletter; swap the file and
-  its `width`/`height` in `index.html`.
 - **Concern to treatment pairs**: assembled from the page's copy, to be confirmed
   by a physician.
 - **Meta description**: a draft made from the page's own copy.

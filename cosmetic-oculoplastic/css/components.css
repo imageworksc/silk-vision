@@ -492,8 +492,8 @@ a.more:hover .ico { transform: translateX(.48rem); }
   color: var(--on-dark-soft);
   font-size: var(--t-sm);
 }
-/* The portrait: no wider than the slot it replaced, and on phones held to a
-   size the current 304px file still looks sharp at. */
+/* The portrait: as wide as the slot it replaced, 320px at most on phones and
+   the whole column from 60rem. */
 .physician__photo { inline-size: 100%; max-inline-size: 32rem; margin: 0; }
 .physician__name { display: grid; gap: var(--s-1); }
 #sv-main .physician__name p { color: var(--cyan-300); }
