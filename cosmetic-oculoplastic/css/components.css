@@ -492,11 +492,14 @@ a.more:hover .ico { transform: translateX(.48rem); }
   color: var(--on-dark-soft);
   font-size: var(--t-sm);
 }
+/* The portrait: no wider than the slot it replaced, and on phones held to a
+   size the current 304px file still looks sharp at. */
+.physician__photo { inline-size: 100%; max-inline-size: 32rem; margin: 0; }
 .physician__name { display: grid; gap: var(--s-1); }
 #sv-main .physician__name p { color: var(--cyan-300); }
 @media (min-width: 60rem) {
   .physician { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-10); align-items: center; }
-  .photo-slot { max-inline-size: none; }
+  .photo-slot, .physician__photo { max-inline-size: none; }
 }
 
 /* --------------------------------------------------------------------------
