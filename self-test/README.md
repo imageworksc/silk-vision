@@ -8,7 +8,7 @@ shows above the page, if one is wanted.
 
 Staging URLs:
 
-- Version 1, one question at a time: https://imageworksc.github.io/silk-vision/self-test/
+- Version 1, one question at a time (chosen by the client on December 31, 2026): https://imageworksc.github.io/silk-vision/self-test/
 - Version 2, all the questions in a list: https://imageworksc.github.io/silk-vision/self-test/v2/
 
 ## Structure
@@ -52,7 +52,10 @@ question has its answers below it, in a centred 840px column. There is no card, 
 by itself. The rows are in `css/list.css`; `js/self-test.js` serves both
 versions and leaves out the steps when the form has `.test--list`.
 
-A change to the questions has to be made in both `index.html` files.
+The client chose version 1 on December 31, 2026. Version 2 stays in the repo
+for now; until it is deleted, a change to the questions has to be made in both
+`index.html` files. To delete it, remove `v2/` and `css/list.css`, and the
+`.test--list` branch of `js/self-test.js`.
 
 ## Pending
 
